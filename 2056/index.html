@@ -618,6 +618,9 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 .c56 .r-ng b{display:block;font:italic 900 15px Merriweather,serif;color:var(--ink)}
 .c56 .r-ng span{font-size:12px;color:var(--muted)}
 .c56 .r-ng small{grid-column:1/-1;font-size:11.5px;color:#8a6a2f;border-top:1px dashed #e3d5b4;padding-top:4px;margin-top:3px}
+.c56 .h-new{font:900 .52rem Inter;font-style:normal;letter-spacing:.1em;color:#fff;background:#2f8f5a;border-radius:3px;padding:1px 4px;margin-left:3px;vertical-align:1px}
+.c56 .h-gl small{font-weight:600;letter-spacing:.04em;text-transform:none;color:#8a7d60}
+.c56 .h-gear .h-opt{flex:1 1 30%}
 .c56-slide{padding:0;background:#f3ecdc;}
 .c56{--ink:#3b3222;--gold:#8a6a2f;--paper:#fbf5e6;--bg:#f3ecdc;--muted:#5e5340;--red:#a8483f;--grn:#3f6f3a;--blu:#2f5f84;
   position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:.55rem clamp(3.6rem,4.6vw,4.6rem) .5rem;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;
@@ -1195,6 +1198,58 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 .c56 .dc-board ul{margin:.25rem 0 0;padding-left:1rem;font-size:.76rem;line-height:1.4}
 .c56 .dc-board li.pass{list-style:none;margin-left:-1rem;color:#8a7d60;font-style:italic}
 @media(max-width:900px){.c56 .dc-board .dc-grid{grid-template-columns:1fr}}
+.c56 .al-layer{position:absolute;inset:0;z-index:90;overflow:hidden;border-radius:inherit;pointer-events:auto;transition:opacity .6s}
+.c56 .al-layer.out{opacity:0}
+.c56 .al-scene{position:absolute;inset:0;width:100%;height:100%;display:block;animation:alIn .5s ease both}
+.c56 .al-tint{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(60,255,200,0) 40%,rgba(10,90,90,.35) 100%);mix-blend-mode:screen}
+.c56 .al-flash{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,rgba(120,255,225,.85),rgba(20,170,190,.75));animation:alFlash 1.8s steps(1,end) both}
+@keyframes alFlash{0%{opacity:1}12%{opacity:0}24%{opacity:.9}36%{opacity:0}50%{opacity:.75}62%{opacity:0}74%{opacity:.55}86%,100%{opacity:0}}
+@keyframes alIn{from{opacity:0}to{opacity:1}}
+.c56 .al-lt{animation:alBlink .63s steps(2,start) infinite}
+@keyframes alBlink{50%{fill:#ffef7a}}
+.c56 .al-beam{mix-blend-mode:screen}
+.c56 .al-boom circle:first-child{animation:alBoom .9s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes alBoom{from{transform:scale(.1);opacity:1}to{transform:scale(1.5);opacity:0}}
+.c56 .al-ring{animation:alRing .8s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes alRing{from{transform:scale(.2);opacity:1}to{transform:scale(3.4);opacity:0}}
+.c56 .al-deb{animation:alDeb 1.1s ease-out both}
+@keyframes alDeb{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.c56 .al-win{transition:opacity .4s}
+.c56 .al-pop{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(40rem,88%);padding:1.2rem 1.4rem 1rem;border-radius:16px;
+  background:rgba(4,24,30,.92);border:2px solid #5dffc0;box-shadow:0 0 0 6px rgba(93,255,192,.12),0 0 60px rgba(93,255,192,.45);color:#e8fff7;
+  font-family:'Inter',system-ui,sans-serif;animation:alPop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes alPop{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.c56 .al-pk{font:800 .7rem 'Inter',sans-serif;letter-spacing:.28em;color:#5dffc0;animation:alBlinkT 1s steps(2,start) infinite}
+@keyframes alBlinkT{50%{opacity:.35}}
+.c56 .al-pop h3{margin:.3rem 0 .1rem;font:900 clamp(1.15rem,2vw,1.6rem)/1.2 'Merriweather',Georgia,serif;color:#fff}
+.c56 .al-pop p{margin:0 0 .7rem;font:italic 400 1rem 'Merriweather',Georgia,serif;color:#bdf5e4}
+.c56 .al-opts{display:flex;flex-direction:column;gap:.4rem}
+.c56 .al-o{display:flex;align-items:center;gap:.7rem;text-align:left;padding:.55rem .75rem;border-radius:10px;cursor:pointer;background:rgba(93,255,192,.08);
+  border:1.5px solid rgba(93,255,192,.35);color:#eafff8;font:600 clamp(.82rem,1.15vw,.98rem)/1.35 'Inter',sans-serif;transition:background .15s,border-color .15s,transform .15s}
+.c56 .al-o i{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font:900 .8rem 'Inter',sans-serif;font-style:normal;background:#5dffc0;color:#04181e}
+.c56 .al-o:hover{background:rgba(93,255,192,.18);transform:translateX(3px)}
+.c56 .al-o.on{background:rgba(93,255,192,.3);border-color:#5dffc0}
+.c56 .al-bar{margin-top:.8rem;height:6px;border-radius:999px;background:rgba(93,255,192,.15);overflow:hidden}
+.c56 .al-bar b{display:block;height:100%;background:#5dffc0;animation:alBar linear forwards}
+@keyframes alBar{from{width:100%}to{width:0}}
+.c56 .al-layer.joke{background:#0b1220;animation:alWhite .5s ease-out both}
+@keyframes alWhite{from{background:#f4fff9}to{background:#0b1220}}
+.c56 .al-joke{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;text-align:center}
+.c56 .al-joke b{font:900 clamp(3.5rem,11vw,9rem)/1 'Merriweather',Georgia,serif;color:#fcfaf5;letter-spacing:-.02em;animation:alJoke .6s cubic-bezier(.2,1.5,.4,1) both;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+@keyframes alJoke{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+.c56 .al-joke span{font:800 clamp(1rem,2vw,1.6rem) 'Inter',sans-serif;letter-spacing:.08em;color:#9fe9d2;opacity:0;transition:opacity .5s}
+.c56 .al-joke span.on{opacity:1}
+.c56 .ar-btn{position:absolute;right:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:.45rem;padding:.45rem .8rem;border-radius:999px;border:0;cursor:pointer;
+  background:#1b2640;color:#fcfaf5;font:800 .74rem 'Inter',sans-serif;letter-spacing:.04em;box-shadow:0 8px 18px rgba(20,28,48,.35)}
+.c56 .ar-btn i{width:14px;height:10px;border-radius:5px;background:#e9eef2;position:relative}
+.c56 .ar-btn i::after{content:'';position:absolute;right:3px;top:3px;width:4px;height:4px;border-radius:50%;background:#3fbf7a}
+.c56 .ar-btn[hidden]{display:none}
+.c56 .ar-win{position:absolute;right:14px;bottom:58px;z-index:61;width:min(360px,46%);background:#1b2640;border-radius:12px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.c56 .ar-win canvas{display:block;width:100%;height:auto;border-radius:6px;cursor:none}
+.c56 .ar-top{display:flex;align-items:center;gap:.6rem;color:#fcfaf5;font:800 .7rem 'Inter',sans-serif;letter-spacing:.12em;padding:0 2px 6px}
+.c56 .ar-top span{margin-left:auto;font-weight:600;letter-spacing:.02em;color:#c9d6e2}
+.c56 .ar-x{border:0;background:transparent;color:#fcfaf5;font:700 1.1rem 'Inter',sans-serif;cursor:pointer;line-height:1}
+.c56 .ar-tip{font:500 .66rem 'Inter',sans-serif;color:#c9d6e2;padding:6px 2px 0}
 /* one slide, one game: the lecture chrome only gets in the way here */
 .nav-btn,.hud,.menu{display:none !important;}
 /* [hidden] has to beat the bar's own display:flex */
@@ -1538,14 +1593,39 @@ const SIM = (function () {
 
   // ───────────────────────── household model ─────────────────────────
   const HH_OPTS = {
-    heat: ['gas', 'hp'], ins: ['basic', 'up'], sol: ['none', 'pv', 'pvb'], car: ['none', 'sedan', 'suv', 'hyb', 'ev'],
+    heat: ['gas', 'hp', 'hp2'], ins: ['basic', 'up'], sol: ['none', 'pv', 'pvb'], car: ['none', 'sedan', 'suv', 'hyb', 'ev', 'ev2', 'av'],
     diet: ['meat', 'mixed', 'veg', 'vegan'], th: ['68', '72', '76'], fly: ['0', '1', '3'], loc: ['sub', 'city', 'flood']
   };
   const DIET_T = { meat: 2.62, mixed: 2.07, veg: 1.39, vegan: 1.05 };
   const DIET_COST = { meat: 4300, mixed: 3900, veg: 3500, vegan: 3300 };
   const MEAT_W = { meat: 1, mixed: .6, veg: .15, vegan: 0 };
-  const CAR_COST = { none: 1000, sedan: 26000, suv: 42000, hyb: 31000, ev: 38000 };
-  const carPrice = (c, year) => c === 'ev' ? Math.max(26500, CAR_COST.ev * Math.pow(.97, Math.max(0, (year || 2026) - 2026))) : CAR_COST[c];
+  const CAR_COST = { none: 1000, sedan: 26000, suv: 42000, hyb: 31000, ev: 38000, ev2: 36000, av: 52000 };
+  const evPrice = year => Math.max(26500, CAR_COST.ev * Math.pow(.97, Math.max(0, (year || 2026) - 2026)));
+  const carPrice = (c, year) => c === 'ev' ? evPrice(year) : c === 'ev2' ? Math.round(evPrice(year) * .95) : c === 'av' ? Math.round(evPrice(year) * 1.6) : CAR_COST[c];
+  const isEV = c => c === 'ev' || c === 'ev2' || c === 'av';
+  // Nov 30 2026 (Ryan, after students played: more options later in the game). New choices arrive with the decades: a household
+  // sees them in the reaction rounds after each election and at the midterms. UNLOCK = the first year each one is on sale.
+  const UNLOCK = { hp2: 2036, ev2: 2036, av: 2046, v: 2036, d: 2036, m: 2036, r: 2046, w: 2046,
+    geo: 2036, fusion: 2046, gcem: 2036, mox: 2046, vert: 2036, cult: 2046, ebus: 2036, robo: 2046, eco: 2036, quant: 2046 };
+  const unlocked = (k, year) => !UNLOCK[k] || (year || Y0) >= UNLOCK[k];
+  // Home & gadgets: things a household can buy, any of them, at any time. kWh a year are game estimates in the range of
+  // ENERGY STAR and U.S. DOE figures (a negative number saves electricity); '%' items cut the whole home's electricity.
+  // [label, what it does, price $, kWh a year]
+  const GEAR = {
+    t: ['Big-screen TV', 'A 65-inch TV: about 150 kWh a year', 700, 150],
+    g: ['Game console', 'About 100 kWh a year. Comes with a game you can play between rounds.', 500, 100],
+    l: ['LED bulbs everywhere', 'About 300 kWh a year less than the old bulbs', 120, -300],
+    f: ['ENERGY STAR fridge', 'Replaces the old fridge: about 300 kWh a year less', 1300, -300],
+    p: ['Hot tub', 'Keeping it hot: about 2,000 kWh a year', 7000, 2000],
+    v: ['Holo-display', 'A wall-size 3D screen: about 250 kWh a year', 1800, 250],
+    d: ['Heat-pump dryer', 'About 300 kWh a year less than a regular dryer', 1100, -300],
+    m: ['Home energy manager', 'Runs laundry, dishes and car charging when power is cleanest: about 8% less electricity', 600, '8%'],
+    r: ['Robot helper', 'Cooks, cleans and folds laundry: about 300 kWh a year', 4000, 300],
+    w: ['Solar window film', 'Clear film on every window that makes about 600 kWh a year', 2500, -600],
+  };
+  const GEAR_KEYS = Object.keys(GEAR);
+  const gearOf = h => String(h.gear || '').split('').filter(k => GEAR[k]);
+  const normGear = str => GEAR_KEYS.filter(k => String(str || '').includes(k)).join('');
 
   // W = the world this year: grid (kg/kWh), elec ($/kWh), gas ($/therm), fuel ($/gal), T (warming), pol (laws)
   function hhYear(h, W) {
@@ -1554,12 +1634,19 @@ const SIM = (function () {
     const heatDemand = (h.loc === 'city' ? 34 : 62) * (h.ins === 'up' ? .7 : 1) * { 68: .9, 72: 1, 76: 1.12 }[h.th] * (X.smart ? .92 : 1);
     const acX = (X.smart ? .92 : 1) * (X.roof ? .8 : 1) * (X.trees ? .85 : 1);
     let kwh = (h.loc === 'city' ? 5200 : 7800) + Math.max(0, (W.T - 1.3)) * (h.loc === 'city' ? 700 : 1300) * acX;   // warmer summers → more AC
+    // gadgets: appliance standards (a law from 2031) make the ones that use power 25% thriftier
+    let gearKwh = 0, gearPct = 0;
+    for (const k of gearOf(h)) { const e = GEAR[k][3]; if (typeof e === 'string') gearPct += parseFloat(e) / 100; else gearKwh += e > 0 && W.pol.appStd ? e * .75 : e; }
+    kwh += gearKwh;
     let therms = 0;
-    if (h.heat === 'gas') therms = heatDemand / .95 * 10; else kwh += heatDemand * 293.07 / 2.8;
-    const miles = (h.loc === 'city' ? 6500 : 12000) * (X.ebike ? .8 : 1);
+    if (h.heat === 'gas') therms = heatDemand / .95 * 10; else kwh += heatDemand * 293.07 / (h.heat === 'hp2' ? 3.5 : 2.8);
+    const miles = (h.loc === 'city' ? 6500 : 12000) * (X.ebike ? .8 : 1) * (W.pol.transit ? .92 : 1);
     let gal = 0, transit = 0;
     if (h.car === 'sedan') gal = miles / 32; else if (h.car === 'suv') gal = miles / 24; else if (h.car === 'hyb') gal = miles / 50;
-    else if (h.car === 'ev') kwh += miles * .3; else transit = .45 * people;
+    else if (h.car === 'ev') kwh += miles * .3; else if (h.car === 'ev2') kwh += miles * .22;
+    else if (h.car === 'av') kwh += miles * (W.pol.avTax ? 1.04 : 1.15) * .24;     // a self-driving car also drives itself around empty
+    else transit = .45 * people * (W.pol.transit ? .8 : 1);
+    kwh *= 1 - gearPct;
     const solar = h.sol === 'none' ? 0 : 8400 * (h.loc === 'city' ? .6 : 1);
     const gridKwh = Math.max(0, kwh - solar * (h.sol === 'pvb' ? 1 : .85));
     const meatPrice = 1 + (W.pol.methane ? .12 : 0);
@@ -1573,7 +1660,8 @@ const SIM = (function () {
       elec: gridKwh * W.elec, gas: therms * W.gas, fuel: gal * W.fuel + (h.car === 'none' ? 720 * people : 0),
       food: DIET_COST[h.diet] * people * (h.diet === 'meat' || h.diet === 'mixed' ? meatPrice : 1) * (X.waste ? .9 : 1) * (X.garden ? .95 : 1),
       fly: +h.fly * 450 * people * (1 + W.tax / 1000), ins: h.loc === 'flood' ? 2400 : 0, car: h.car === 'none' ? 0 : 900,
-      home: { sub: 0, city: 2500, flood: -4000 }[h.loc]          // rent or mortgage compared with the suburbs
+      home: { sub: 0, city: 2500, flood: -4000 }[h.loc],         // rent or mortgage compared with the suburbs
+      av: h.car === 'av' && W.pol.avTax ? 300 : 0                // the empty-miles tax on what is left of the empty driving
     };
     if (X.csolar) bills.elec *= .95;
     bills.energy = bills.elec + bills.gas + bills.fuel;
@@ -1581,14 +1669,15 @@ const SIM = (function () {
     return { t, scope1, gridKwh, kwh, solar, therms, gal, bills };
   }
   // clean technology gets cheaper every year (learning curves; prototype rates)
-  const LEARN = { ev: .03, pvb: .03, pv: .02, hp: .015, ren: .025, h2: .03, ccs: .01, eaf: .01 };
+  const LEARN = { ev: .03, pvb: .03, pv: .02, hp: .015, ren: .025, h2: .03, ccs: .01, eaf: .01, geo: .02, fusion: .03, gcem: .01, mox: .02, vert: .02, cult: .04, ebus: .02, robo: .02, eco: .02, quant: .03 };
   const costF = (k, year) => Math.pow(1 - (LEARN[k] || 0), Math.max(0, (year || Y0) - Y0));
   function hhUpfront(h, prev, pol, year) {     // cost of changing from prev choices to h's choices, after rebates
     let c = 0, rebate = 0;
-    if (h.heat === 'hp' && prev.heat !== 'hp') { c += 14000 * costF('hp', year); if (pol.hpRebate) rebate += 8000; }
+    if (h.heat !== 'gas' && h.heat !== prev.heat) { c += (h.heat === 'hp2' ? 15500 : 14000) * costF('hp', year); if (pol.hpRebate) rebate += 8000; }
+    for (const k of gearOf(h)) if (!gearOf(prev).includes(k)) c += GEAR[k][2];
     if (h.ins === 'up' && prev.ins !== 'up') { c += 6000; if (pol.hpRebate) rebate += 1600; }
     if (h.sol !== prev.sol && h.sol !== 'none') { const s = (h.sol === 'pv' ? 18000 : 30000) * costF(h.sol, year), p = prev.sol === 'pv' ? 18000 * costF('pv', year) : 0; c += s - p; if (pol.solarCredit) rebate += (s - p) * .3; }
-    if (h.car !== prev.car) { c += carPrice(h.car, year) - (prev.car !== 'none' ? 9000 : 0); if (h.car === 'ev' && pol.evRebate) rebate += 7500; }
+    if (h.car !== prev.car) { c += carPrice(h.car, year) - (prev.car !== 'none' ? 9000 : 0); if (isEV(h.car) && pol.evRebate) rebate += 7500; }
     if (h.loc !== prev.loc) c += 15000;
     return { cost: Math.max(0, c - rebate), gross: c, rebate };
   }
@@ -1596,22 +1685,24 @@ const SIM = (function () {
   // ───────────────────────── business model ─────────────────────────
   // prod: [id, label, capex $M, base revenue $M, base cost $M, process kt]
   const SECT = {
-    power: { label: 'Power company', workers: 310, cap: 400, fleet: 1, prods: { coal: [0, 0, 12, 0], gas: [90, 0, 9, 0], ren: [380, 0, 9, 0], nuc: [520, 0, 14, 0] } },
-    steel: { label: 'Cement & steel', workers: 420, cap: 300, fleet: 3, gwh: 300, prods: { bf: [0, 160, 118, 820], eaf: [90, 150, 98, 140], h2: [240, 160, 112, 70] } },
-    farm: { label: 'Farm & food', workers: 90, cap: 120, fleet: 2, gwh: 20, prods: { beef: [0, 62, 44, 120], dairy: [10, 70, 52, 85], crops: [15, 56, 41, 22], plant: [35, 68, 50, 14] } },
-    auto: { label: 'Automaker', workers: 650, cap: 350, fleet: 3, gwh: 250, prods: { suv: [0, 240, 196, 70], sedan: [20, 210, 178, 60], hyb: [60, 220, 182, 64], ev: [180, 230, 196, 90] } },
-    data: { label: 'Data center', workers: 120, cap: 250, fleet: 1, gwh: 300, prods: { cloud: [0, 90, 52, 0], ai: [120, 190, 118, 0] } },
+    power: { label: 'Power company', workers: 310, cap: 400, fleet: 1, prods: { coal: [0, 0, 12, 0], gas: [90, 0, 9, 0], ren: [380, 0, 9, 0], nuc: [520, 0, 14, 0], geo: [340, 0, 9, 0], fusion: [900, 0, 16, 0] } },
+    steel: { label: 'Cement & steel', workers: 420, cap: 300, fleet: 3, gwh: 300, prods: { bf: [0, 160, 118, 820], eaf: [90, 150, 98, 140], h2: [240, 160, 112, 70], gcem: [120, 156, 108, 430], mox: [280, 166, 110, 25] } },
+    farm: { label: 'Farm & food', workers: 90, cap: 120, fleet: 2, gwh: 20, prods: { beef: [0, 62, 44, 120], dairy: [10, 70, 52, 85], crops: [15, 56, 41, 22], plant: [35, 68, 50, 14], vert: [55, 74, 55, 6], cult: [85, 84, 64, 20] } },
+    auto: { label: 'Automaker', workers: 650, cap: 350, fleet: 3, gwh: 250, prods: { suv: [0, 240, 196, 70], sedan: [20, 210, 178, 60], hyb: [60, 220, 182, 64], ev: [180, 230, 196, 90], ebus: [150, 236, 197, 85], robo: [210, 262, 214, 95] } },
+    data: { label: 'Data center', workers: 120, cap: 250, fleet: 1, gwh: 300, prods: { cloud: [0, 90, 52, 0], ai: [120, 190, 118, 0], eco: [85, 122, 72, 0], quant: [150, 205, 126, 0] } },
   };
-  const POWER_INT = { coal: .95, gas: .42, ren: .03, nuc: .01 };          // kt CO2 per GWh generated
-  const POWER_FUEL = { coal: .028, gas: .036, ren: .014, nuc: .012 };     // ren includes storage & firming     // $M per GWh
-  const MEAT_PRODS = { beef: 1, dairy: 1 };
+  const POWER_INT = { coal: .95, gas: .42, ren: .03, nuc: .01, geo: .02, fusion: .005 };          // kt CO2 per GWh generated
+  const POWER_FUEL = { coal: .028, gas: .036, ren: .014, nuc: .012, geo: .015, fusion: .02 };     // ren includes storage & firming     // $M per GWh
+  const MEAT_PRODS = { beef: 1, dairy: 1, cult: 1 };          // cultivated meat sells to the meat eaters
+  const EV_PRODS = { ev: 1, ebus: 1, robo: 1 };
 
   function bizGwh(b, M) {
     if (b.sec === 'power') return 0;
     let g = SECT[b.sec].gwh;
-    if (b.sec === 'data') g = (b.prod === 'ai' ? 900 : 300) * (M ? M.dataGrowth : 1);
-    if (b.sec === 'steel') g += b.prod === 'eaf' ? 350 : b.prod === 'h2' ? 900 : 0;
-    if (b.sec === 'auto' && b.prod === 'ev') g += 120;
+    if (b.sec === 'data') g = ({ ai: 900, eco: 450, quant: 520 }[b.prod] || 300) * (M ? M.dataGrowth : 1);
+    if (b.sec === 'steel') g += b.prod === 'eaf' ? 350 : b.prod === 'h2' ? 900 : b.prod === 'mox' ? 1100 : 0;
+    if (b.sec === 'farm') g += b.prod === 'vert' ? 70 : b.prod === 'cult' ? 90 : 0;
+    if (b.sec === 'auto' && EV_PRODS[b.prod]) g += 120;
     return g;
   }
   // M = market this year (class-wide demand); W = world prices/laws
@@ -1629,15 +1720,17 @@ const SIM = (function () {
     } else if (b.sec === 'farm') {
       const meatIdx = M.meatIdx;
       rev *= MEAT_PRODS[b.prod] ? Math.pow(meatIdx, .9) : 1 + (1 - meatIdx) * .9;
-      if (W.heatEvent) rev *= X.heat ? .97 : .9;
+      if (W.heatEvent) rev *= X.heat || W.pol.heatRule ? .97 : .9;
       if (X.store) rev *= 1.04;
     } else if (b.sec === 'auto') {
-      const ev = b.prod === 'ev', share = ev ? M.evDemand / Math.max(.15, M.evSupply) : (1 - M.evDemand) / Math.max(.15, 1 - M.evSupply);
+      const ev = !!EV_PRODS[b.prod], share = ev ? M.evDemand / Math.max(.15, M.evSupply) : (1 - M.evDemand) / Math.max(.15, 1 - M.evSupply);
       rev *= clamp(.55 + .45 * share, .45, 1.6); cost *= clamp(.6 + .4 * share, .5, 1.4);
       if (W.pol.fuelStd && (b.prod === 'suv')) cost += 15;
+      if (W.pol.gasCarBan && !EV_PRODS[b.prod]) rev *= .55;          // no new gas cars may be sold after the ban
+      if (W.pol.avTax && b.prod === 'robo') cost += 8;
     } else if (b.sec === 'data') {
       rev *= M.dataGrowth; cost *= Math.pow(M.dataGrowth, .85);
-      if (W.heatEvent && !X.heat) cost += 3;
+      if (W.heatEvent && !X.heat && !W.pol.heatRule) cost += 3;
     } else if (b.sec === 'steel') {
       const pass = W.pol.border ? 1 : .4;                                // share of carbon cost passed to customers
       rev += pass * proc * cprice / 1000;
@@ -1660,7 +1753,7 @@ const SIM = (function () {
     if (b.filt === 'yes') cost += 2;
     if (b.fleet === 'ev') cost -= 1.5 * S.fleet;
     cost += { cut: -6, code: 0, plus: 4 }[b.safe];
-    cost += (X.maint ? 2 : 0) + (X.trees ? 1.5 : 0) + (X.heat ? 1 : 0) + (X.feed ? 2 : 0) + (X.store ? 1 : 0);
+    cost += (X.maint ? 2 : 0) + (X.trees ? 1.5 : 0) + (X.heat ? 1 : 0) + (X.feed ? 2 : 0) + (X.store ? 1 : 0) + (W.pol.heatRule && !X.heat ? 1 : 0);
     if (b.sec !== 'power' && b.sec !== 'data' && X.maint) proc *= b.sec === 'farm' ? .9 : .92;
     if (b.sec === 'power' && X.maint) proc *= .92;
     if (X.feed && MEAT_PRODS[b.prod]) proc *= .8;
@@ -1685,13 +1778,13 @@ const SIM = (function () {
     kt.total = kt.scope1 + kt.scope2;
     const totalCost = cost + siteCost + taxCost + permitCost + abCost;
     return { rev, cost: totalCost, taxCost, permitCost, profit: rev - totalCost, kt, gen, siteGrid, gwh, air,
-      risk: { cut: .18, code: .04, plus: .01 }[b.safe] + (W.heatEvent && !X.heat ? .03 : 0), capturedKt: captured, covered: emitTaxed };
+      risk: { cut: .18, code: .04, plus: .01 }[b.safe] + (W.heatEvent && !X.heat && !W.pol.heatRule ? .03 : 0), capturedKt: captured, covered: emitTaxed };
   }
   function bizCapex(b, prev, year, pol) {
     const S = SECT[b.sec];
     let c = 0;
-    const sub = pol && pol.use === 'subsidies' ? .7 : 1, green = { ren: 1, nuc: 1, eaf: 1, h2: 1, ev: 1, plant: 1, crops: 1 };
-    if (b.prod !== prev.prod) c += S.prods[b.prod][0] * costF(b.prod, year) * (green[b.prod] ? sub : 1);
+    const sub = pol && pol.use === 'subsidies' ? .7 : 1, green = { ren: 1, nuc: 1, eaf: 1, h2: 1, ev: 1, plant: 1, crops: 1, geo: 1, fusion: 1, gcem: 1, mox: 1, vert: 1, cult: 1, ebus: 1, robo: 1, eco: 1 };
+    if (b.prod !== prev.prod) c += S.prods[b.prod][0] * costF(b.prod, year) * (green[b.prod] ? sub : 1) * (b.prod === 'fusion' && pol && pol.fusionFund ? .6 : 1);
     if (b.energy !== prev.energy && b.energy === 'solar') c += 40 * costF('pv', year) * sub;
     if (b.filt === 'yes' && prev.filt !== 'yes') c += 15;
     if (b.ccs === 'yes' && prev.ccs !== 'yes') c += (b.sec === 'farm' ? 8 : 120) * costF('ccs', year) * sub;
@@ -1700,7 +1793,7 @@ const SIM = (function () {
   }
 
   // ───────────────────────── the class ─────────────────────────
-  const CHOICE_KEYS_HH = ['loc', 'heat', 'ins', 'sol', 'car', 'diet', 'th', 'fly'];
+  const CHOICE_KEYS_HH = ['loc', 'heat', 'ins', 'sol', 'car', 'diet', 'th', 'fly', 'gear'];
   const CHOICE_KEYS_B = ['prod', 'energy', 'filt', 'ccs', 'fleet', 'safe'];
   const pick = (r, a) => a[(r() * a.length) | 0];
   // Every random draw has its own stream keyed by what it is for (an event year, a stand-in's id), so one
@@ -1764,7 +1857,7 @@ const SIM = (function () {
     C.ref = snapshotEmissions(C) || 1;
     return C;
   }
-  const AS_BUILT_HH = { heat: 'gas', ins: 'basic', sol: 'none', car: 'sedan', diet: 'mixed', th: '72' };
+  const AS_BUILT_HH = { heat: 'gas', ins: 'basic', sol: 'none', car: 'sedan', diet: 'mixed', th: '72', gear: '' };
   const asBuiltBiz = sec => ({ prod: Object.keys(SECT[sec].prods)[0], energy: 'grid', filt: 'none', ccs: 'none', fleet: 'diesel', safe: 'code' });
   const pickH = h => Object.fromEntries(CHOICE_KEYS_HH.map(k => [k, h[k]]));
   const pickB = b => Object.fromEntries(CHOICE_KEYS_B.map(k => [k, b[k]]));
@@ -1773,13 +1866,16 @@ const SIM = (function () {
     const n = opts.n || 30, seed = opts.seed || 2056;
     return classFrom(deal(Array.from({ length: n }, (_, i) => 'p' + String(i).padStart(3, '0')), seed), seed);
   }
-  function emptyPolicy() { return { tax: 0, cap: false, capStart: 0, capYear: 0, evRebate: false, solarCredit: false, hpRebate: false, cleanStd: false, fuelStd: false, use: 'dividend', border: false, seaWall: false, methane: false, nuclear: false }; }
+  function emptyPolicy() { return { tax: 0, cap: false, capStart: 0, capYear: 0, evRebate: false, solarCredit: false, hpRebate: false, cleanStd: false, fuelStd: false, use: 'dividend', border: false, seaWall: false, methane: false, nuclear: false,
+    appStd: false, transit: false, avTax: false, heatRule: false, dac: false, fusionFund: false, gasCarBan: false }; }
 
   // ───────────────────────── packed inputs ─────────────────────────
   const packHH = h => CHOICE_KEYS_HH.map(k => h[k]).join(',');
   function parseHH(str) {
-    const v = String(str || '').split(','); if (v.length !== CHOICE_KEYS_HH.length) return null;
-    const o = {}; for (let i = 0; i < v.length; i++) { const k = CHOICE_KEYS_HH[i]; if (!HH_OPTS[k].includes(v[i])) return null; o[k] = v[i]; }
+    const v = String(str || '').split(',');
+    if (v.length === CHOICE_KEYS_HH.length - 1) v.push('');          // a plan packed before gadgets existed
+    if (v.length !== CHOICE_KEYS_HH.length) return null;
+    const o = {}; for (let i = 0; i < v.length; i++) { const k = CHOICE_KEYS_HH[i]; if (k === 'gear') { if (!/^[a-z]*$/.test(v[i])) return null; o.gear = normGear(v[i]); continue; } if (!HH_OPTS[k].includes(v[i])) return null; o[k] = v[i]; }
     return o;
   }
   const B_OPTS = { energy: ['grid', 'gas', 'solar', 'ppa'], filt: ['none', 'yes'], ccs: ['none', 'yes'], fleet: ['diesel', 'ev'], safe: ['cut', 'code', 'plus'] };
@@ -1794,7 +1890,7 @@ const SIM = (function () {
     if ((sec === 'auto' || sec === 'data') && o.ccs === 'yes') o.ccs = 'none';
     return o;
   }
-  const VOTE_IDS = ['tax', 'cap', 'evRebate', 'hpRebate', 'solarCredit', 'use', 'cleanStd', 'fuelStd', 'border', 'methane', 'seaWall', 'nuclear'];
+  const VOTE_IDS = ['tax', 'cap', 'evRebate', 'hpRebate', 'solarCredit', 'use', 'cleanStd', 'fuelStd', 'border', 'methane', 'seaWall', 'nuclear', 'appStd', 'transit', 'avTax', 'heatRule', 'dac', 'fusionFund', 'gasCarBan'];
   const packVote = v => VOTE_IDS.filter(k => v[k] != null).map(k => k + '=' + (+v[k])).join(';');
   function parseVote(str) {
     const o = {}; String(str || '').split(';').forEach(kv => { const [k, x] = kv.split('='); if (VOTE_IDS.includes(k) && x !== '' && isFinite(+x)) o[k] = +x; });
@@ -1836,9 +1932,9 @@ const SIM = (function () {
     const meat0 = C.meat0 ?? (C.meat0 = hhs.reduce((a, h) => a + MEAT_W[h.diet] * h.people, 0) || 1);
     const meatIdx = clamp(hhs.reduce((a, h) => a + MEAT_W[h.diet] * h.people, 0) / meat0, .2, 1.5);
     const buyers = hhs.filter(h => h.car !== 'none');
-    const evDemand = buyers.length ? buyers.filter(h => h.car === 'ev').length / buyers.length : 0;
+    const evDemand = buyers.length ? buyers.filter(h => isEV(h.car)).length / buyers.length : 0;
     const autos = open.filter(b => b.sec === 'auto');
-    const evSupply = autos.length ? autos.filter(b => b.prod === 'ev').length / autos.length : 0;
+    const evSupply = autos.length ? autos.filter(b => EV_PRODS[b.prod]).length / autos.length : 0;
     const dataGrowth = Math.pow(1.05, W.year - Y0);
     // electricity demand: homes (scaled up) + businesses on the grid
     let hhGwh = 0;
@@ -1945,11 +2041,11 @@ const SIM = (function () {
     const income = rev + permitRev;
     let dividend = 0, subsidies = C.pendingBizSubs || 0; C.pendingBizSubs = 0;
     if (C.pol.use === 'dividend') { dividend = Math.max(0, income - spend) * .9; for (const h of C.hh) h.cash += dividend * 1e6 / (C.hh.length * HHSCALE); }
-    const seaWallCost = C.pol.seaWall ? 120 : 0;
+    const seaWallCost = (C.pol.seaWall ? 120 : 0) + (C.pol.transit ? 80 : 0) + (C.pol.dac ? 200 : 0) + (C.pol.fusionFund ? 150 : 0);
     const balance = income - dividend - subsidies - spend - seaWallCost;
     C.debt = (C.debt || 0) - balance;
     // climate: class emissions → world Gt → ppm and warming
-    const classKt = hhScope1 + bizScope1;
+    const classKt = Math.max(0, hhScope1 + bizScope1 - (C.pol.dac ? .01 * C.ref : 0));     // the government buys removal of 1% of 2026's emissions
     const worldGt = WORLD0 * classKt / C.ref;
     const ppm = (last ? last.ppm : 428) + .45 * worldGt / 7.82;
     C.cum += worldGt;
@@ -1960,14 +2056,14 @@ const SIM = (function () {
     const grid = W.grid;
     const genT = powerKt.coal + powerKt.gas + powerKt.clean || 1;
     const cleanElec = .4 + .6 * powerKt.clean / genT;
-    const evShare = C.hh.filter(h => h.car === 'ev').length / Math.max(1, C.hh.filter(h => h.car !== 'none').length);
+    const evShare = C.hh.filter(h => isEV(h.car)).length / Math.max(1, C.hh.filter(h => h.car !== 'none').length);
     const burdenBy = [0, 1, 2].map(t => { const xs = C.hh.filter(h => h.tier === t); return xs.reduce((a, h) => a + h.last.burden, 0) / Math.max(1, xs.length); });
     const sectorKt = { farm: 0, hh: hhScope1, power: 0, industry: 0, data: 0 };
     for (const b of C.biz) if (b.open && b.last) { const k = b.sec === 'farm' ? 'farm' : b.sec === 'power' ? 'power' : b.sec === 'data' ? 'data' : 'industry'; sectorKt[k] += b.last.kt.scope1; }
     const rec = {
       year, T, ppm, sea, worldGt, classKt, index: classKt / C.ref, grid, cleanElec, evShare,
       coalShare: .6 * powerKt.coal / genT, gasShare: .6 * powerKt.gas / genT, renShare: .6 * powerKt.clean / genT,
-      roof: C.hh.filter(h => h.sol !== 'none').length / C.hh.length, hp: C.hh.filter(h => h.heat === 'hp').length / C.hh.length,
+      roof: C.hh.filter(h => h.sol !== 'none').length / C.hh.length, hp: C.hh.filter(h => h.heat !== 'gas').length / C.hh.length,
       meat: M.meatIdx, ccs: C.biz.filter(b => b.open && b.ccs === 'yes' && b.sec !== 'farm').length / Math.max(1, C.biz.filter(b => b.sec === 'power' || b.sec === 'steel').length),
       events: ev, tax: W.tax, permit, elecPrice: W.elec, output, profit, workers, jobsLost, burdenBy,
       govIn: income, govOut: dividend + subsidies + spend + seaWallCost, dividend, balance, debt: C.debt, sectorKt,
@@ -1983,7 +2079,7 @@ const SIM = (function () {
   // Deaths per TWh of electricity from air pollution and accidents (Our World in Data, "What are the safest and cleanest
   // sources of energy?", 2021 values: coal 24.62, gas 2.821, nuclear 0.03, wind 0.035, solar 0.019; fossil rates from
   // Markandya & Wilkinson 2007, The Lancet; wind and solar from Sovacool et al. 2016). The game's "wind + solar" is 0.03.
-  const DPT = { coal: 24.62, gas: 2.821, ren: .03, nuc: .03 };
+  const DPT = { coal: 24.62, gas: 2.821, ren: .03, nuc: .03, geo: .03, fusion: .03 };      // geothermal and fusion: game estimates, as low as nuclear
   // Social cost of carbon, 2020 dollars per tonne of CO2 at the 2.0% near-term discount rate (US EPA 2023, Table ES.1)
   const SCC = [[2020, 190], [2030, 230], [2040, 270], [2050, 310], [2060, 350]];
   const sccAt = y => { for (let i = 1; i < SCC.length; i++) if (y <= SCC[i][0]) return lerp(SCC[i - 1][1], SCC[i][1], (y - SCC[i - 1][0]) / 10); return 350; };
@@ -2008,7 +2104,27 @@ const SIM = (function () {
     methane: { title: 'Methane fee', kind: 'yn', q: 'Extend the carbon price to farm methane?', extra: 1 },
     seaWall: { title: 'Flood & sea walls', kind: 'yn', q: 'Spend $120M a year protecting riverside homes and the coast?', extra: 1 },
     nuclear: { title: 'Nuclear permitting', kind: 'yn', q: 'Let power companies build new nuclear plants?', extra: 1 },
+    // Nov 30 2026: new bills arrive at later sessions (first: the session each one is introduced)
+    appStd: { title: 'Appliance efficiency standards', kind: 'yn', q: 'Make every new TV, fridge and gadget meet efficiency rules?', extra: 1, first: 'MV1' },
+    transit: { title: 'Buses and bike lanes', kind: 'yn', q: 'Spend $80M a year on frequent buses and safe bike lanes?', extra: 1, first: 'MV1' },
+    avTax: { title: 'Empty-miles tax', kind: 'yn', q: 'Tax self-driving cars for every mile they drive empty?', extra: 1, first: 'MV2' },
+    heatRule: { title: 'Heat-safety rule', kind: 'yn', q: 'Require shade, water and rest breaks for workers during heat waves?', extra: 1, first: 'MV2' },
+    dac: { title: 'Buy carbon removal', kind: 'yn', q: 'Spend $200M a year paying machines to pull CO₂ out of the air?', extra: 1, first: 'V2' },
+    fusionFund: { title: 'Fusion energy fund', kind: 'yn', q: 'Spend $150M a year to bring fusion power closer (fusion plants cost 40% less)?', extra: 1, first: 'V2' },
+    gasCarBan: { title: 'No new gas cars', kind: 'yn', q: 'Ban the sale of new gasoline cars, as some states plan for 2035?', extra: 1, first: 'MV3' },
   };
+  const BASE_BILLS = ['tax', 'cap', 'evRebate', 'hpRebate', 'solarCredit', 'use'], EXTRA_BILLS = ['cleanStd', 'fuelStd', 'border', 'methane', 'seaWall', 'nuclear'];
+  const NEW_BILLS = { MV1: ['appStd', 'transit'], V1: EXTRA_BILLS, MV2: ['avTax', 'heatRule'], V2: ['dac', 'fusionFund'], MV3: ['gasCarBan'] };
+  const SESSIONS = ['V0', 'MV1', 'V1', 'MV2', 'V2', 'MV3'];
+  // what is on the ballot: a full session (the first laws, and after every election) takes up every law so far and the new
+  // bills; a midterm takes up the agenda (three laws from the polls) and that midterm's new bills
+  function billsFor(sess, agenda) {
+    if (sess === 'V0') return BASE_BILLS.slice();
+    const i = SESSIONS.indexOf(sess), newer = NEW_BILLS[sess] || [];
+    if (sess.startsWith('MV')) return [...new Set([...agendaOf(agenda), ...newer])];
+    const prior = SESSIONS.slice(1, i).flatMap(x => NEW_BILLS[x] || []);
+    return [...BASE_BILLS, ...prior, ...newer];
+  }
   function prefer(g, id, C) {
     const i = g.ideo, r = rk(C, 'pref:' + C.year + ':' + g.id + ':' + id), n = (r() - .5) * .25;
     const evts = C.hist.slice(-10).reduce((a, h) => a + h.events.length, 0);
@@ -2025,13 +2141,20 @@ const SIM = (function () {
       case 'methane': return i + n < .34;
       case 'seaWall': return evts > 4 || i + n < .4;
       case 'nuclear': return (i + n > .45) || (r() < .3);
+      case 'appStd': return i + n < .55;
+      case 'transit': return i + n < .5;
+      case 'avTax': return i + n < .52;
+      case 'heatRule': return i + n < .6 || evts > 5;
+      case 'dac': return i + n < .4;
+      case 'fusionFund': return i + n < .5 || r() < .25;
+      case 'gasCarBan': return i + n < .35;
     }
   }
   // the government votes; returns a record of every member's vote for the animation
   // given: member id → packed vote string (students); anyone missing votes as a stand-in
   function govVote(C, extras, given, only) {
     const ids = only || ['tax', 'cap', 'evRebate', 'hpRebate', 'solarCredit', 'use', ...(extras ? ['cleanStd', 'fuelStd', 'border', 'methane', 'seaWall', 'nuclear'] : [])];
-    const rec = { year: C.year, bills: [], extras: !!extras, mid: !!only, real: {} };
+    const rec = { year: C.year, bills: [], extras: !!extras, mid: !!(only && !extras), real: {} };
     const mine = {}; C.gov.forEach(g => { const v = given && given[g.id] ? parseVote(given[g.id]) : null; if (v && Object.keys(v).length) { mine[g.id] = v; rec.real[g.id] = 1; } });
     for (const id of ids) {
       const B = BILLS[id], votes = C.gov.map(g => {
@@ -2044,6 +2167,7 @@ const SIM = (function () {
       else if (B.kind === 'yn') result = votes.filter(v => v).length > votes.length / 2;
       else { const c = [0, 0, 0]; votes.forEach(v => c[v]++); result = B.opts[c.indexOf(Math.max(...c))]; }
       if (!votes.length) result = B.kind === 'level' ? 0 : B.kind === 'yn' ? false : 'dividend';
+      if (C.pol[id] !== undefined && C.pol[id] === result) rec.kept = (rec.kept || 0) + 1;
       rec.bills.push({ id, title: B.title, q: B.q, kind: B.kind, opts: B.opts, labels: B.labels, votes, result });
       applyLaw(C, id, result);
     }
@@ -2166,15 +2290,15 @@ const SIM = (function () {
     opts.sort((a, b) => b.net - a.net);
     if (h.car !== 'none' && (h.carAge >= 9 || first)) {        // the car is worn out: pick the best replacement
       const a = hhYear(h, W);
-      const cars = ['ev', 'hyb', 'sedan', 'suv'].map(c => {
-        const cand = { ...h, car: c }, b = hhYear(cand, W), price = carPrice(c, C.year) - 9000 - (c === 'ev' && pol.evRebate ? 7500 : 0);
+      const cars = ['ev', 'ev2', 'av', 'hyb', 'sedan', 'suv'].filter(c => unlocked(c, C.year) && !(pol.gasCarBan && !isEV(c))).filter(c => c !== 'ev' || !unlocked('ev2', C.year)).map(c => {
+        const cand = { ...h, car: c }, b = hhYear(cand, W), price = carPrice(c, C.year) - 9000 - (isEV(c) && pol.evRebate ? 7500 : 0);
         const anxiety = Math.max(0, 7000 - 350 * (C.year - Y0));                                   // range worries fade as chargers spread
-        const pref = c === 'suv' ? 7000 * (1 - h.concern) + (h.people > 3 ? 4000 : 0) : c === 'ev' ? -anxiety * (1 - h.concern) : 0;      // taste
+        const pref = c === 'suv' ? 7000 * (1 - h.concern) + (h.people > 3 ? 4000 : 0) : isEV(c) ? -anxiety * (1 - h.concern) + (c === 'av' ? 9000 * R() : 0) : 0;      // taste
         return { c, score: ((a.bills.total - b.bills.total) + (a.t.total - b.t.total) * val) * 10 - price + pref + (R() - .5) * 16000, price };
       }).sort((x, y) => y.score - x.score);
       const best = cars[0];
       if (best.c !== h.car) changes.push(['car', h.car, best.c]);
-      if (best.c === 'ev' && pol.evRebate) C.pendingRebates = (C.pendingRebates || 0) + 7500 * HHSCALE / 1e6;
+      if (isEV(best.c) && pol.evRebate) C.pendingRebates = (C.pendingRebates || 0) + 7500 * HHSCALE / 1e6;
       h.car = best.c; h.carAge = 0; pay(h, Math.max(0, best.price));
     }
     const done = new Set();
@@ -2184,7 +2308,7 @@ const SIM = (function () {
       const up = hhUpfront({ ...h, [o.k]: o.v }, h, pol, C.year);
       h[o.k] = o.v; done.add(o.k);
       pay(h, up.cost);
-      if (o.k === 'car') { h.carAge = 0; if (o.v === 'ev' && pol.evRebate) C.pendingRebates = (C.pendingRebates || 0) + 7500 * HHSCALE / 1e6; }
+      if (o.k === 'car') { h.carAge = 0; if (isEV(o.v) && pol.evRebate) C.pendingRebates = (C.pendingRebates || 0) + 7500 * HHSCALE / 1e6; }
       if (o.k === 'heat' && pol.hpRebate) C.pendingRebates = (C.pendingRebates || 0) + 8000 * HHSCALE / 1e6;
       if (o.k === 'sol' && pol.solarCredit) C.pendingRebates = (C.pendingRebates || 0) + 5400 * HHSCALE / 1e6;
       changes.push([o.k, prev[o.k], o.v]);
@@ -2195,6 +2319,10 @@ const SIM = (function () {
     if (h.th === '76' && R() < .5) { h.th = '72'; changes.push(['th', '76', '72']); }
     else if (h.th === '72' && R() < h.concern * .35) { h.th = '68'; changes.push(['th', '72', '68']); }
     if (h.fly === '3' && R() < h.concern * .4) { h.fly = '1'; changes.push(['fly', '3', '1']); }
+    // gadgets: now and then a household buys something new (savers more often the more it cares)
+    const have = gearOf(h), want = GEAR_KEYS.filter(k => !have.includes(k) && unlocked(k, C.year) && GEAR[k][2] < h.cash * .2)
+      .filter(k => { const e = GEAR[k][3], saver = typeof e === 'string' || e < 0; return R() < (saver ? .15 + .4 * h.concern : k === 'p' ? .04 : .18 * (1 - h.concern)); });
+    if (want.length) { const g0 = h.gear || ''; h.gear = normGear(g0 + want[0]); pay(h, GEAR[want[0]][2]); changes.push(['gear', g0, h.gear]); }
     return changes;
   }
   function pay(h, cost) {
@@ -2213,7 +2341,7 @@ const SIM = (function () {
     const changes = [];
     const cands = [];
     for (const k of CHOICE_KEYS_B) {
-      const vals = k === 'prod' ? Object.keys(S.prods).filter(v => v !== 'nuc' || C.pol.nuclear) : k === 'energy' ? (b.sec === 'power' ? [] : ['grid', 'gas', 'solar', 'ppa']) : k === 'filt' ? ['none', 'yes'] : k === 'ccs' ? (b.sec === 'auto' || b.sec === 'data' ? [] : ['none', 'yes']) : k === 'fleet' ? ['diesel', 'ev'] : ['cut', 'code', 'plus'];
+      const vals = k === 'prod' ? Object.keys(S.prods).filter(v => (v !== 'nuc' || C.pol.nuclear) && unlocked(v, C.year)) : k === 'energy' ? (b.sec === 'power' ? [] : ['grid', 'gas', 'solar', 'ppa']) : k === 'filt' ? ['none', 'yes'] : k === 'ccs' ? (b.sec === 'auto' || b.sec === 'data' ? [] : ['none', 'yes']) : k === 'fleet' ? ['diesel', 'ev'] : ['cut', 'code', 'plus'];
       for (const v of vals) {
         if (v === b[k]) continue;
         const cand = { ...b, [k]: v };
@@ -2247,13 +2375,14 @@ const SIM = (function () {
     h.car = h.loc === 'city' && r() < .45 ? 'none' : wpick(r, { suv: 3 * (1 - c) + (h.tier === 2), sedan: 3, hyb: 1 + 2 * c, ev: .3 + 2.5 * c * (h.tier / 2 + .3) });
     h.diet = wpick(r, { meat: 4 * (1 - c), mixed: 4, veg: 1.5 * c, vegan: .8 * c });
     h.th = wpick(r, { 68: c, 72: 2, 76: .6 });
+    h.gear = normGear((r() < .75 ? 't' : '') + (r() < .35 ? 'g' : '') + (r() < .3 + .4 * c ? 'l' : '') + (r() < .15 * c ? 'f' : '') + (h.tier === 2 && r() < .15 ? 'p' : ''));
     const up = hhUpfront(h, { ...AS_BUILT_HH, loc: h.loc }, C.pol, C.year);
     pay(h, up.cost);
     if (h.car !== 'sedan') h.carAge = 0;
   }
   function initialBiz(C, b) {
     const r = rk(C, 'init:' + b.id), S = SECT[b.sec], c = b.concern;
-    const prods = Object.keys(S.prods).filter(p => p !== 'nuc');
+    const prods = Object.keys(S.prods).filter(p => p !== 'nuc' && unlocked(p, C.year));
     if (r() < c * .45) { const p = prods[Math.min(prods.length - 1, 1 + ((r() * (prods.length - 1)) | 0))]; if (S.prods[p][0] <= b.cap * .8) b.prod = p; }
     if (b.sec !== 'power') b.energy = wpick(r, { grid: 4, gas: 1.5 * (1 - c), solar: 1.2 * c, ppa: c });
     b.filt = r() < .3 + .4 * c ? 'yes' : 'none';
@@ -2271,11 +2400,13 @@ const SIM = (function () {
   function applyHH(C, h, ch, start) {
     const prev = pickH(h), out = [];
     if (start) { h.loc = ch.loc; Object.assign(h, AS_BUILT_HH); }
+    if (C.pol.gasCarBan && ch.car !== h.car && !isEV(ch.car) && ch.car !== 'none') ch = { ...ch, car: h.car };
+    if (ch.gear == null) ch = { ...ch, gear: h.gear || '' };
     const up = hhUpfront({ ...h, ...ch }, h, C.pol, C.year);
     for (const k of CHOICE_KEYS_HH) if (ch[k] !== h[k]) out.push([k, prev[k], ch[k]]);
     if (ch.car !== h.car) h.carAge = 0;
-    if (ch.car === 'ev' && h.car !== 'ev' && C.pol.evRebate) C.pendingRebates = (C.pendingRebates || 0) + 7500 * HHSCALE / 1e6;
-    if (ch.heat === 'hp' && h.heat !== 'hp' && C.pol.hpRebate) C.pendingRebates = (C.pendingRebates || 0) + 8000 * HHSCALE / 1e6;
+    if (isEV(ch.car) && ch.car !== h.car && C.pol.evRebate) C.pendingRebates = (C.pendingRebates || 0) + 7500 * HHSCALE / 1e6;
+    if (ch.heat !== 'gas' && ch.heat !== h.heat && C.pol.hpRebate) C.pendingRebates = (C.pendingRebates || 0) + 8000 * HHSCALE / 1e6;
     if (ch.sol !== 'none' && h.sol === 'none' && C.pol.solarCredit) C.pendingRebates = (C.pendingRebates || 0) + 5400 * HHSCALE / 1e6;
     Object.assign(h, ch);
     pay(h, up.cost);
@@ -2317,10 +2448,10 @@ const SIM = (function () {
   function oneChange(cur, ch, keys) { const diff = keys.filter(k => ch[k] !== cur[k]); if (diff.length <= 1) return ch; const out = { ...cur }; out[diff[0]] = ch[diff[0]]; return out; }
   // is there a trading window at this midterm? only if the class switched it on and cap-and-trade is law right now
   const tradingNow = C => !!(C.opts && C.opts.trade && C.pol.cap);
-  function midterm(C, agenda, votes, adj, orders) {
+  function midterm(C, agenda, votes, adj, orders, sess) {
     const trading = tradingNow(C);                 // decided before the vote: the window ran while the government voted
     const market = trading ? permitMarket(C, orders) : null;
-    const vote = govVote(C, false, votes, agendaOf(agenda));
+    const vote = govVote(C, false, votes, sess ? billsFor(sess, agenda) : agendaOf(agenda));
     const log = { hh: [], biz: [] };
     for (const h of C.hh) { const ch = adj && parseHH(adj[h.id]); if (ch) log.hh.push([h, applyHH(C, h, oneChange(pickH(h), ch, CHOICE_KEYS_HH)), 1]); }
     if (!trading) for (const b of C.biz) { const ch = adj && parseB(adj[b.id], b.sec, C.pol); if (ch && b.open) log.biz.push([b, applyB(C, b, oneChange(pickB(b), ch, CHOICE_KEYS_B)), 1]); }
@@ -2384,7 +2515,7 @@ const SIM = (function () {
     const o = decideOpts(E, a)[j]; if (!o) return null;
     const [k, , , c0] = o, p0 = C.hist.length ? C.hist[C.hist.length - 1].permit : 0, W = worldFor(C, C.year, p0), scc = sccAt(C.year);
     if ((a.x || {})[k]) return { o, ok: false, why: 'Already done' };
-    if (a.kind === 'hh' && k === 'ebike' && (a.car === 'none' || a.car === 'ev')) return { o, ok: false, why: a.car === 'none' ? 'You already get around without a car' : 'Your car is already electric' };
+    if (a.kind === 'hh' && k === 'ebike' && (a.car === 'none' || isEV(a.car))) return { o, ok: false, why: a.car === 'none' ? 'You already get around without a car' : 'Your car is already electric' };
     if (a.kind === 'hh') {
       const cost = c0, nx = { ...a, x: { ...(a.x || {}), [k]: 1 } };
       const y0 = hhYear({ ...a }, W), y1 = hhYear(nx, W), dt = y1.t.total - y0.t.total;
@@ -2591,9 +2722,10 @@ const SIM = (function () {
           if (C.opts.decide) for (const E of DECIDE) if (C.hist.length === E.n && I['EV' + E.id] && !C.logs['ev' + E.id]) C.logs['ev' + E.id] = decide(C, E, I['EV' + E.id]);
         }
       }
-      else if (s.startsWith('mid')) { if (C.opts.mid !== false) C.logs[s] = midterm(C, I['AG' + s[3]], I['MV' + s[3]], I['MA' + s[3]], I['MT' + s[3]]); }
+      else if (s.startsWith('mid')) { if (C.opts.mid !== false) C.logs[s] = midterm(C, I['AG' + s[3]], I['MV' + s[3]], I['MA' + s[3]], I['MT' + s[3]], 'MV' + s[3]); }
       else if (s.startsWith('elect')) C.logs[s] = election(C, I['B' + s[5]], I['SW' + s[5]], I.SP);
-      else if (s.startsWith('revote')) { const e = C.logs['elect' + s[6]]; if (e && !e.keep) C.logs['vote' + s[6]] = govVote(C, true, I['V' + s[6]]); }
+      // Nov 30 2026: after every election the government meets, re-elected or not: it updates every law and takes up new ones
+      else if (s.startsWith('revote')) { const e = C.logs['elect' + s[6]]; if (e) { C.logs['vote' + s[6]] = govVote(C, true, I['V' + s[6]], billsFor('V' + s[6])); C.logs['vote' + s[6]].stay = !!e.keep; C.logs['vote' + s[6]].fresh = NEW_BILLS['V' + s[6]].length; } }
       else if (s.startsWith('adj')) C.logs[s] = adjustAll(C, I['A' + s[3]]);
     }
     return C;
@@ -2609,10 +2741,10 @@ const SIM = (function () {
   const at = (pts, y) => { for (let i = 1; i < pts.length; i++) if (y <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], (y - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0])); return pts[pts.length - 1][1]; };
 
   // the finale's what-ifs: the same class, the same people and the same frozen choices, with some laws held fixed
-  const LAW_OFF = { tax: 0, cap: false, evRebate: false, hpRebate: false, solarCredit: false, cleanStd: false, fuelStd: false, border: false, methane: false, seaWall: false, nuclear: false };
-  const LAW_STRONG = { tax: 150, cap: true, evRebate: true, hpRebate: true, solarCredit: true, use: 'dividend', cleanStd: true, fuelStd: true, border: true, methane: true, seaWall: true, nuclear: true };
+  const LAW_OFF = { tax: 0, cap: false, evRebate: false, hpRebate: false, solarCredit: false, cleanStd: false, fuelStd: false, border: false, methane: false, seaWall: false, nuclear: false, appStd: false, transit: false, avTax: false, heatRule: false, dac: false, fusionFund: false, gasCarBan: false };
+  const LAW_STRONG = { tax: 150, cap: true, evRebate: true, hpRebate: true, solarCredit: true, use: 'dividend', cleanStd: true, fuelStd: true, border: true, methane: true, seaWall: true, nuclear: true, appStd: true, transit: true, avTax: true, heatRule: true, dac: true, fusionFund: true, gasCarBan: true };
   function whatIf(I, force) { return replay({ ...I, force }, 'runB3', 30); }
-  return { DECIDE, decideOpts, decideEffect, DPT, SCC, sccAt, gridDPT, nameOffers, whatIf, LAW_OFF, LAW_STRONG, packSwap, emergTrigger, emergLedger, EM_OPTS, EM_IDS, tradingNow, positions, parseOrder, clearMarket, optsOf, deal, classFrom, replay, STAGES, agendaOf, DEFAULT_AGENDA, VOTE_IDS, packHH, parseHH, packB, parseB, packVote, parseVote, parseBallot, REASONS, applyHH, applyB, AS_BUILT_HH, asBuiltBiz, pickH, pickB, hash, effTax, carPrice, costF, Y0, YN, ELECTIONS, HHSCALE, SECT, BILLS, SSP, at, HH_OPTS, POWER_INT, hhYear, hhUpfront, bizYear, bizCapex, newClass, initialChoices, govVote, stepYear, election, adjustAll, worldFor, market, emptyPolicy };
+  return { GEAR, GEAR_KEYS, gearOf, normGear, UNLOCK, unlocked, isEV, EV_PRODS, billsFor, NEW_BILLS, BASE_BILLS, EXTRA_BILLS, DECIDE, decideOpts, decideEffect, DPT, SCC, sccAt, gridDPT, nameOffers, whatIf, LAW_OFF, LAW_STRONG, packSwap, emergTrigger, emergLedger, EM_OPTS, EM_IDS, tradingNow, positions, parseOrder, clearMarket, optsOf, deal, classFrom, replay, STAGES, agendaOf, DEFAULT_AGENDA, VOTE_IDS, packHH, parseHH, packB, parseB, packVote, parseVote, parseBallot, REASONS, applyHH, applyB, AS_BUILT_HH, asBuiltBiz, pickH, pickB, hash, effTax, carPrice, costF, Y0, YN, ELECTIONS, HHSCALE, SECT, BILLS, SSP, at, HH_OPTS, POWER_INT, hhYear, hhUpfront, bizYear, bizCapex, newClass, initialChoices, govVote, stepYear, election, adjustAll, worldFor, market, emptyPolicy };
 })();
 
 // THE VALLEY: the shared living world. Everything visible is driven by the class's state:
@@ -3433,10 +3565,11 @@ const SIM = (function () {
   // option labels; prices are computed live against what the household already owns
   const OPTS = {
     loc: { label: 'Where you live', o: [['sub', 'Suburb', 'Mid-size house, 30 min drive'], ['city', 'City', 'Smaller, near transit'], ['flood', 'Riverside', 'Cheaper, in the flood zone']] },
-    heat: { label: 'Heating', o: [['gas', 'Gas furnace', 'Burns natural gas'], ['hp', 'Heat pump', 'Electric, ~3× as efficient']] },
+    heat: { label: 'Heating', o: [['gas', 'Gas furnace', 'Burns natural gas'], ['hp', 'Heat pump', 'Electric, ~3× as efficient'], ['hp2', 'Cold-climate heat pump', 'About 25% better again']] },
     ins: { label: 'Insulation & windows', o: [['basic', 'As built', 'Leaky attic, single pane'], ['up', 'Upgrade', '~30% less heat lost']] },
     sol: { label: 'Rooftop solar', o: [['none', 'None', ''], ['pv', '6 kW panels', ''], ['pvb', 'Panels + battery', '']] },
-    car: { label: 'Getting around', o: [['sedan', 'Gas sedan', '32 mpg'], ['none', 'Bus & bike', 'No car'], ['suv', 'Gas SUV', '24 mpg'], ['hyb', 'Hybrid', '50 mpg'], ['ev', 'Electric car', 'Charges at home']] },
+    car: { label: 'Getting around', o: [['sedan', 'Gas sedan', '32 mpg'], ['none', 'Bus & bike', 'No car'], ['suv', 'Gas SUV', '24 mpg'], ['hyb', 'Hybrid', '50 mpg'], ['ev', 'Electric car', 'Charges at home'],
+      ['ev2', 'Next-gen electric car', '400-mile battery, 25% more efficient'], ['av', 'Self-driving electric car', 'Drives itself, and drives around empty']] },
     diet: { label: 'What you eat', o: [['meat', 'Lots of meat', ''], ['mixed', 'Some meat', ''], ['veg', 'Vegetarian', ''], ['vegan', 'Vegan', '']] },
     th: { label: 'Winter thermostat', o: [['68', '68°F', ''], ['72', '72°F', ''], ['76', '76°F', '']] },
     fly: { label: 'Flights per person', o: [['0', 'None', ''], ['1', '1 round trip', ''], ['3', '3 round trips', '']] },
@@ -3445,7 +3578,13 @@ const SIM = (function () {
   const cfg = { hh: { name: 'The Okafor household', people: 3, income: 64000, cash: 40000 }, base: null, W: null, pol: null, year: 2026,
     mode: 'build', onChange: null, onLock: null, status: '', locked: false, visible: null, eyebrow: 'DEALT TO YOU' };
   const HH = cfg.hh;
-  const st = { loc: 'sub', heat: 'gas', ins: 'basic', sol: 'none', car: 'sedan', diet: 'mixed', th: '72', fly: '1', policy: false };
+  const st = { loc: 'sub', heat: 'gas', ins: 'basic', sol: 'none', car: 'sedan', diet: 'mixed', th: '72', fly: '1', gear: '', policy: false };
+  // Nov 30 2026: which options this year's market offers (newer cars and heat pumps arrive in 2036 and 2046; a ban on new gas cars
+  // removes them), and a NEW tag for the first ten years an option is on sale
+  const offered = (k, v) => { const b = cfg.base || {}; if (b[k] === v) return true; if (!SIM.unlocked(v, cfg.year)) return false;
+    const pol = (cfg.pol || (cfg.W && cfg.W.pol)) || {}; if (k === 'car' && pol.gasCarBan && !SIM.isEV(v) && v !== 'none') return false; return true; };
+  const isNewOpt = v => SIM.UNLOCK[v] && cfg.year >= SIM.UNLOCK[v] && cfg.year < SIM.UNLOCK[v] + 10;
+  const hasG = (s, k) => String(s.gear || '').includes(k);
   const baseOf = s => cfg.base || { ...SIM.AS_BUILT_HH, loc: s.loc, fly: s.fly };
   function worldNow(s) {
     if (cfg.W) return { W: cfg.W, pol: cfg.pol || cfg.W.pol };
@@ -3661,6 +3800,22 @@ const SIM = (function () {
     o += `<path d="M1050,500 V250" stroke="#7a5a3a" stroke-width="6"/><path d="M1036,262 H1064" stroke="#7a5a3a" stroke-width="4"/><rect x="1040" y="276" width="20" height="16" rx="3" fill="#9aa2a6" stroke="${INK}" stroke-width=".7"/>`;
     o += `<path id="hWire" d="M1040,264 Q880,330 ${X1 + 12},404" stroke="${INK}" stroke-width="1.4" fill="none"/><path id="hFlow" d="M1040,264 Q880,330 ${X1 + 12},404" stroke="#e8b82a" stroke-width="3" fill="none" stroke-dasharray="3 14" stroke-linecap="round"/>`;
     o += car(s.car, X1 + 160, 500, s);
+    o += gadgets(s, X0, X1, Y2, Y1, YG, YB);
+    return o;
+  }
+  // the gadgets a household owns, drawn into the rooms
+  function gadgets(s, X0, X1, Y2, Y1, YG, YB) {
+    let o = '';
+    if (hasG(s, 'w')) [[X0 + 40, Y2 + 22, 54, 46], [X0 + 280, Y2 + 22, 54, 46], [X0 + 60, Y1 + 22, 60, 50]].forEach(([x, y, w, h]) => o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#6a5ac8" opacity=".28"/><path d="M${x},${y + h} l${w},-${h}" stroke="#fff" stroke-width=".8" opacity=".5"/>`);
+    if (hasG(s, 'l')) [[X0 + 100, Y2 + 6], [X0 + 290, Y2 + 6], [X0 + 110, Y1 + 6], [X0 + 300, Y1 + 6]].forEach(([x, y]) => o += `<path d="M${x},${y} v8" stroke="${INK}" stroke-width=".8"/><circle cx="${x}" cy="${y + 12}" r="4.5" fill="#fff6c8" stroke="${INK}" stroke-width=".6"/><circle cx="${x}" cy="${y + 16}" r="24" fill="url(#hLamp)"/>`);
+    if (hasG(s, 't')) o += `<g transform="translate(${X0 + 130},${Y1 + 56})"><rect x="-34" y="-24" width="68" height="40" rx="2" fill="#1d2430" stroke="${INK}" stroke-width="1"/><rect x="-30" y="-20" width="60" height="32" fill="url(#hTV)"/><path d="M-6,16 h12 l4,8 h-20 Z" fill="#3a3f4a"/></g>`;
+    if (hasG(s, 'g')) o += `<g transform="translate(${X0 + 130},${Y1 + 86})"><rect x="-16" y="-6" width="32" height="8" rx="2" fill="#e9eef2" stroke="${INK}" stroke-width=".7"/><circle cx="10" cy="-2" r="1.6" fill="#3fbf7a"/><path d="M24,4 q8,-8 16,0 q-4,6 -8,2 q-4,4 -8,-2 Z" fill="#2b2f38"/></g>`;
+    if (hasG(s, 'v')) o += `<g transform="translate(${X0 + 300},${Y2 + 80})"><rect x="-40" y="-26" width="80" height="44" rx="4" fill="#7fe3f0" opacity=".35" stroke="#2fb6c8" stroke-width="1.4"/><path d="M-20,8 l14,-22 l10,14 l8,-8 l12,16 Z" fill="#2fb6c8" opacity=".7"/><text x="0" y="28" text-anchor="middle" class="h-tiny">HOLO</text></g>`;
+    if (hasG(s, 'r')) o += `<g transform="translate(${X1 - 70},${YG - 6})"><rect x="-9" y="-30" width="18" height="18" rx="4" fill="#dfe6ea" stroke="${INK}" stroke-width=".8"/><circle cx="-4" cy="-22" r="2" fill="#2fb6c8"/><circle cx="4" cy="-22" r="2" fill="#2fb6c8"/><rect x="-11" y="-12" width="22" height="12" rx="3" fill="#c9d2d8" stroke="${INK}" stroke-width=".8"/><path d="M-11,-8 l-8,-6 M11,-8 l8,-6" stroke="${INK}" stroke-width="1.4"/></g>`;
+    if (hasG(s, 'd')) o += `<g transform="translate(${X0 + 300},${YB - 14})"><rect x="-22" y="-44" width="44" height="44" rx="3" fill="#f2f2ee" stroke="${INK}" stroke-width=".8"/><circle cx="0" cy="-20" r="13" fill="#cfe0ea" stroke="${INK}" stroke-width=".8"/><text x="0" y="6" text-anchor="middle" class="h-tiny">HP DRYER</text></g>`;
+    if (hasG(s, 'f')) o += `<g transform="translate(${X1 - 46},${YG - 64})"><path d="M0,-7 l2,5 h5 l-4,3 l2,5 l-5,-3 l-5,3 l2,-5 l-4,-3 h5 Z" fill="#2f5f84"/></g>`;
+    if (hasG(s, 'm')) o += `<g transform="translate(${X1 - 22},${Y2 + 70})"><rect x="-8" y="-12" width="16" height="22" rx="2" fill="#fffaf0" stroke="${INK}" stroke-width=".7"/><rect x="-5" y="-8" width="10" height="8" fill="#3fbf7a"/></g>`;
+    if (hasG(s, 'p')) o += `<g transform="translate(${X1 + 70},${YG - 2})"><ellipse cx="0" cy="-10" rx="34" ry="9" fill="#7fc3dc" stroke="${INK}" stroke-width=".9"/><path d="M-34,-10 v10 h68 v-10" fill="#b48a5a" stroke="${INK}" stroke-width=".9"/><path d="M-12,-18 q4,-8 0,-16 M2,-18 q4,-8 0,-16 M16,-18 q4,-8 0,-16" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/></g>`;
     return o;
   }
   function car(kind, x, y, s) {
@@ -3668,6 +3823,8 @@ const SIM = (function () {
       return `<g transform="translate(${x - 40},${y})"><circle cx="0" cy="-12" r="12" fill="none" stroke="${INK}" stroke-width="2.4"/><circle cx="42" cy="-12" r="12" fill="none" stroke="${INK}" stroke-width="2.4"/><path d="M0,-12 L16,-34 L34,-34 L42,-12 M16,-34 L22,-12 L34,-34 M14,-40 h8 M34,-34 l2,-8 h6" stroke="#2f5f84" stroke-width="2.6" fill="none"/></g>` +
         `<g transform="translate(${x + 90},${y})"><path d="M0,0 v-80" stroke="${INK}" stroke-width="2"/><rect x="-18" y="-100" width="36" height="22" rx="3" fill="#2f5f84"/><text x="0" y="-85" class="h-tiny" fill="#fff" text-anchor="middle">BUS</text></g>`;
     }
+    const tag = kind === 'ev2' ? 'NEXT-GEN' : kind === 'av' ? 'SELF-DRIVING' : '';
+    if (kind === 'ev2' || kind === 'av') kind = 'ev';
     const col = { sedan: '#2f5f84', suv: '#5a5a5a', hyb: '#c08a2a', ev: '#eef5f0' }[kind];
     let b;
     if (kind === 'suv') b = `<path d="M-70,0 V-40 Q-68,-48 -58,-48 L22,-48 L44,-26 Q66,-24 70,-14 V0 Z" fill="${col}" stroke="${INK}" stroke-width="1.2"/><path d="M-56,-42 h30 v16 h-30 Z M-20,-42 h34 l16,16 h-50 Z" fill="#cfe0ea" stroke="${INK}" stroke-width=".8"/>`;
@@ -3675,6 +3832,7 @@ const SIM = (function () {
     let extra = '';
     if (kind === 'ev') extra = `<circle cx="0" cy="-17" r="9" fill="#2f8f5a"/><path d="M2,-25 L-4,-16 L1,-16 L-1,-9 L6,-19 L1,-19 Z" fill="#fff"/><path d="M-70,-20 C-110,-20 -120,-60 -150,-90" stroke="#2b2b2b" stroke-width="3" fill="none"/>`;
     if (kind === 'hyb') extra = `<text x="0" y="-12" class="h-tiny" text-anchor="middle" fill="#fff">HYBRID</text>`;
+    if (tag) extra += `<text x="0" y="-62" class="h-tiny" text-anchor="middle" fill="#2f8f5a">${tag}</text>`;
     if (kind !== 'ev') extra += `<path d="M-70,-6 h-8" stroke="#555" stroke-width="3"/>`;
     const charger = kind === 'ev' ? `<rect x="${x - 162}" y="404" width="18" height="30" rx="3" fill="#2f8f5a" stroke="${INK}" stroke-width=".8"/>` : '';
     return charger + `<g transform="translate(${x},${y - 12})">${b}${extra}<circle cx="-40" cy="0" r="13" fill="#2b2b2b"/><circle cx="42" cy="0" r="13" fill="#2b2b2b"/><circle cx="-40" cy="0" r="5" fill="#bbb"/><circle cx="42" cy="0" r="5" fill="#bbb"/></g>`;
@@ -3699,6 +3857,7 @@ const SIM = (function () {
     <radialGradient id="hSunG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
     <pattern id="hIns" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#f2b8b0"/><path d="M0,4 q3,-4 6,0 t6,0" stroke="#d98a80" stroke-width="1.2" fill="none"/></pattern>
     <radialGradient id="hLamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".45"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hTV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6ea8"/><stop offset=".5" stop-color="#6fb0d8"/><stop offset="1" stop-color="#2f5f84"/></linearGradient>
     <clipPath id="hClip"><rect x="26" y="26" width="${W - 52}" height="${H - 52}" rx="9"/></clipPath>`;
   function render() {
     const c = calc(st);
@@ -3712,8 +3871,9 @@ const SIM = (function () {
     let h = '';
     for (const k in OPTS) {
       h += `<div class="h-grp"><div class="h-gl">${OPTS[k].label}</div><div class="h-opts">` +
-        OPTS[k].o.map(([v, t, d]) => { const pr = priceTag(k, v, st), sub = [d, pr].filter(Boolean).join(' · ');
-          return `<button class="h-opt${st[k] === v ? ' on' : ''}" data-k="${k}" data-v="${v}"${cfg.locked ? ' disabled' : ''}><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</button>`; }).join('') + `</div></div>`;
+        OPTS[k].o.filter(([v]) => offered(k, v) || st[k] === v).map(([v, t, d]) => { const pr = priceTag(k, v, st), sub = [d, pr].filter(Boolean).join(' · ');
+          return `<button class="h-opt${st[k] === v ? ' on' : ''}" data-k="${k}" data-v="${v}"${cfg.locked ? ' disabled' : ''}><b>${t}${isNewOpt(v) ? ' <em class="h-new">NEW</em>' : ''}</b>${sub ? `<span>${sub}</span>` : ''}</button>`; }).join('') + `</div></div>`;
+      if (k === 'fly') h += gearGroup();
     }
     const avail = Math.max(0, cfg.hh.cash), left = avail - c.up.total, pct = avail ? clamp(c.up.total / avail) : (c.up.total ? 1 : 0);
     const cats = [['heat', 'Heating fuel', '#a8483f'], ['elec', 'Electricity', '#c08a2a'], ['car', 'Getting around', '#5a5a5a'], ['food', 'Food', '#3f6f3a'], ['fly', 'Flights', '#2f5f84']];
@@ -3734,15 +3894,36 @@ const SIM = (function () {
     $$('#hPanel .h-opt').forEach(b => b.onclick = () => {
       if (cfg.locked) return;
       if (cfg.maxChanges) {                 // the midterm: one change only
-        const nx = { ...st, [b.dataset.k]: b.dataset.v }, base = baseOf(nx), diff = Object.keys(OPTS).filter(k => nx[k] !== base[k]);
+        const nx = { ...st, [b.dataset.k]: b.dataset.v }, base = baseOf(nx), diff = Object.keys(OPTS).filter(k => nx[k] !== base[k]).concat(SIM.normGear(nx.gear) !== SIM.normGear(base.gear || '') ? ['gear'] : []);
         if (diff.length > cfg.maxChanges) { cfg.status = 'One change only at the midterm. Undo your other change first.'; render(); return; }
       }
       st[b.dataset.k] = b.dataset.v; render(); cfg.onChange && cfg.onChange(get());
     });
+    $$('#hPanel .h-g').forEach(b => b.onclick = () => {
+      if (cfg.locked) return; const k = b.dataset.g, cur = st.gear || '';
+      const nx = cur.includes(k) ? cur.replace(k, '') : SIM.normGear(cur + k);
+      if (cfg.maxChanges) { const base = baseOf({ ...st, gear: nx }), diff = Object.keys(OPTS).filter(x => st[x] !== base[x]).concat(SIM.normGear(nx) !== SIM.normGear(base.gear || '') ? ['gear'] : []);
+        if (diff.length > cfg.maxChanges) { cfg.status = 'One change only at the midterm. Undo your other change first.'; render(); return; } }
+      st.gear = nx; render(); cfg.onChange && cfg.onChange(get());
+    });
     const pol = $('#hPol'); if (pol) pol.onchange = e => { st.policy = e.target.checked; render(); };
     const lk = $('#hLock'); if (lk) lk.onclick = () => cfg.onLock && cfg.onLock(get(), !cfg.locked);
   }
-  const get = () => Object.fromEntries(Object.keys(OPTS).map(k => [k, st[k]]));
+  const get = () => ({ ...Object.fromEntries(Object.keys(OPTS).map(k => [k, st[k]])), gear: SIM.normGear(st.gear) });
+  // Home & gadgets (Nov 30 2026): buy any of them; what each does to the electric bill is shown, and newer ones arrive later
+  function gearGroup() {
+    const base = cfg.base ? String(cfg.base.gear || '') : '', { W } = worldNow(st);
+    const items = SIM.GEAR_KEYS.filter(k => SIM.unlocked(k, cfg.year) || base.includes(k));
+    const kwhYr = k => { const e = SIM.GEAR[k][3]; return typeof e === 'string' ? e : e; };
+    const tag = k => {
+      if (base.includes(k)) return 'You own this';
+      const d = Math.round((calc({ ...st, gear: SIM.normGear((st.gear || '').replace(k, '') + k) }).yr - calc({ ...st, gear: (st.gear || '').replace(k, '') }).yr) / 10) * 10;
+      return '$' + SIM.GEAR[k][2].toLocaleString() + (d ? (d > 0 ? ' · +$' + d + ' a year' : ' · saves $' + (-d) + ' a year') : '');
+    };
+    return `<div class="h-grp"><div class="h-gl">Home &amp; gadgets <small>(pick any)</small></div><div class="h-opts h-gear">` + items.map(k => {
+      const on = hasG(st, k), [t, d] = SIM.GEAR[k];
+      return `<button class="h-opt h-g${on ? ' on' : ''}" data-g="${k}"${cfg.locked || base.includes(k) ? ' disabled' : ''} title="${d}"><b>${t}${isNewOpt(k) ? ' <em class="h-new">NEW</em>' : ''}</b><span>${tag(k)}</span></button>`; }).join('') + `</div></div>`;
+  }
 
   // ── animation: heat leaks, chimney smoke, fans, power flow, planes ──
   let leaks = [], smoke, raf, planes = [];
@@ -3792,7 +3973,7 @@ const SIM = (function () {
     });
   }
   window.HOUSE = {
-    configure(o) { Object.assign(cfg, o); if (o.hh) Object.assign(HH, o.hh); if (o.choices) Object.assign(st, o.choices); render(); },
+    configure(o) { Object.assign(cfg, o); if (o.hh) Object.assign(HH, o.hh); if (o.choices) Object.assign(st, { gear: '' }, o.choices); render(); },
     get, render, cfg
   };
   render();
@@ -3807,18 +3988,27 @@ const SIM = (function () {
   const GRID = .37;                                   // kt CO2 per GWh (US grid 2026, as in the household scene)
   const SECTORS = {
     power: { name: 'Power company', co: 'Ridgeline Power', workers: 310, cap: 400, gwh: 0, fleet: 1,
-      prod: [['coal', 'Coal plant', 'Cheapest fuel today'], ['gas', 'Gas plant', 'Less than half the CO₂'], ['ren', 'Wind + solar + batteries', 'Almost no fuel bills'], ['nuc', 'Nuclear plant', 'No CO₂, huge upfront cost']] },
+      prod: [['coal', 'Coal plant', 'Cheapest fuel today'], ['gas', 'Gas plant', 'Less than half the CO₂'], ['ren', 'Wind + solar + batteries', 'Almost no fuel bills'], ['nuc', 'Nuclear plant', 'No CO₂, huge upfront cost'],
+        ['geo', 'Next-gen geothermal', 'Steady clean power from deep hot rock'], ['fusion', 'Fusion pilot plant', 'Experimental: no CO₂, very expensive']] },
     steel: { name: 'Cement & steel', co: 'Ironbridge Works', workers: 420, cap: 300, gwh: 300, fleet: 3,
-      prod: [['bf', 'Blast-furnace steel', 'Coal-fired, as built'], ['eaf', 'Scrap steel, electric furnace', 'Melts scrap with electricity'], ['h2', 'Hydrogen steel', 'New technology']] },
+      prod: [['bf', 'Blast-furnace steel', 'Coal-fired, as built'], ['eaf', 'Scrap steel, electric furnace', 'Melts scrap with electricity'], ['h2', 'Hydrogen steel', 'New technology'],
+        ['gcem', 'Low-carbon cement', 'Clay blend: about half the kiln CO₂'], ['mox', 'Electric steel', 'Splits iron ore with electricity, no coal']] },
     farm: { name: 'Farm & food', co: 'Cottonwood Farms', workers: 90, cap: 120, gwh: 20, fleet: 2,
-      prod: [['beef', 'Beef cattle', 'Methane from cows'], ['dairy', 'Dairy', 'Milk barn'], ['crops', 'Vegetables & grain', 'Greenhouses'], ['plant', 'Plant-based foods', 'Food factory']] },
+      prod: [['beef', 'Beef cattle', 'Methane from cows'], ['dairy', 'Dairy', 'Milk barn'], ['crops', 'Vegetables & grain', 'Greenhouses'], ['plant', 'Plant-based foods', 'Food factory'],
+        ['vert', 'Vertical farm', 'Greens stacked indoors under LEDs'], ['cult', 'Cultivated meat', 'Real meat grown from cells']] },
     auto: { name: 'Automaker', co: 'Mesa Motors', workers: 650, cap: 350, gwh: 250, fleet: 3,
-      prod: [['suv', 'SUVs & pickups', 'Best margins today'], ['sedan', 'Gas sedans', 'Retool the line'], ['hyb', 'Hybrids', 'A hybrid line'], ['ev', 'Electric cars', 'A battery line']] },
+      prod: [['suv', 'SUVs & pickups', 'Best margins today'], ['sedan', 'Gas sedans', 'Retool the line'], ['hyb', 'Hybrids', 'A hybrid line'], ['ev', 'Electric cars', 'A battery line'],
+        ['ebus', 'Electric buses & trucks', 'Fleets switch to battery power'], ['robo', 'Robotaxi fleet', 'Self-driving cars for hire']] },
     data: { name: 'Data center', co: 'Bluepeak Cloud', workers: 120, cap: 250, gwh: 0, fleet: 1,
-      prod: [['cloud', 'Cloud storage', '300 GWh a year'], ['ai', 'AI training', '900 GWh a year, growing']] },
+      prod: [['cloud', 'Cloud storage', '300 GWh a year'], ['ai', 'AI training', '900 GWh a year, growing'], ['eco', 'Efficient-chip cloud', 'AI work at half the power'], ['quant', 'Quantum computing', 'A new kind of computer']] },
   };
   // emissions from the cars an automaker sells over their lives, per year of sales (scope 3, shown, not taxed)
-  const USE = { suv: 2300, sedan: 1600, hyb: 1050, ev: 520 };
+  const USE = { suv: 2300, sedan: 1600, hyb: 1050, ev: 520, ebus: 600, robo: 600 };
+  // Nov 30 2026: newer products arrive with the decades (SIM.UNLOCK); each draws like its nearest older cousin, with a sign
+  const ALIAS = { geo: 'ren', fusion: 'nuc', gcem: 'bf', mox: 'h2', vert: 'crops', cult: 'plant', ebus: 'ev', robo: 'ev', eco: 'cloud', quant: 'ai' };
+  const SIGN = { geo: 'NEXT-GEN GEOTHERMAL', fusion: 'FUSION PILOT PLANT', gcem: 'LOW-CARBON CEMENT', mox: 'ELECTRIC STEEL', vert: 'VERTICAL FARM', cult: 'CULTIVATED MEAT', ebus: 'BUSES & TRUCKS', robo: 'ROBOTAXIS', eco: 'EFFICIENT CHIPS', quant: 'QUANTUM LAB' };
+  const dp = p => ALIAS[p] || p;
+  const isNewOpt = v => SIM.UNLOCK[v] && cfg.year >= SIM.UNLOCK[v] && cfg.year < SIM.UNLOCK[v] + 10;
   // cfg: the world and what you own. The prototype uses the defaults; the live game calls BUSINESS.configure().
   const cfg = { W: null, M: null, pol: null, year: 2026, base: null, cash: null, mode: 'build', onChange: null, onLock: null, locked: false, status: '', visible: null, eyebrow: 'DEALT TO YOU', preview: true };
   const st = { co: '', workers: 0, cap: 0, sec: 'steel', prod: 'bf', energy: 'grid', filt: 'none', ccs: 'none', fleet: 'diesel', safe: 'code', policy: false };
@@ -3826,7 +4016,7 @@ const SIM = (function () {
   function sector() { return SECTORS[st.sec]; }
   function opts() {
     const S = sector(), o = {}, pol = world().pol;
-    o.prod = { label: st.sec === 'power' ? 'How you make electricity' : 'What you make', o: S.prod.filter(p => p[0] !== 'nuc' || pol.nuclear || base().prod === 'nuc').map(p => [p[0], p[1], p[2]]) };
+    o.prod = { label: st.sec === 'power' ? 'How you make electricity' : 'What you make', o: S.prod.filter(p => ((p[0] !== 'nuc' || pol.nuclear) && SIM.unlocked(p[0], cfg.year)) || base().prod === p[0] || st.prod === p[0]).map(p => [p[0], p[1] + (isNewOpt(p[0]) ? ' <em class="h-new">NEW</em>' : ''), p[2]]) };
     if (st.sec !== 'power') o.energy = { label: 'Power for the site', o: [['grid', 'The grid', 'From the class’s power companies'], ['gas', 'Gas on site', 'Cheap heat, more CO₂'], ['solar', 'Solar + battery', 'Covers ~40%'], ['ppa', 'Wind contract', '+$6M a year · ~all clean']] };
     o.filt = { label: 'Smoke filters', o: [['none', 'None', 'Soot and smog'], ['yes', 'Scrubbers & filters', 'Cleaner local air, same CO₂']] };
     if (st.sec === 'farm') o.ccs = { label: 'Methane capture', o: [['none', 'None', ''], ['yes', 'Manure digester', 'Turns methane into power']] };
@@ -3881,7 +4071,8 @@ const SIM = (function () {
 
   function interior(s) {
     let o = '';
-    const p = s.prod;
+    const p = dp(s.prod);
+    if (SIGN[s.prod]) o += `<g transform="translate(${(X0 + X1) / 2},${RY + 34})"><rect x="-90" y="-14" width="180" height="22" rx="4" fill="#1d2a31"/><text x="0" y="2" text-anchor="middle" class="h-tiny" fill="#f2c94a">${SIGN[s.prod]}</text></g>`;
     if (s.sec === 'power') {
       if (p === 'nuc') {
         o += `<path d="M${X0 + 30},${FY - 4} V${FY - 120} a70,56 0 0 1 140,0 V${FY - 4} Z" fill="#dfe2dc" stroke="${INK}" stroke-width="1.2"/><path d="M${X0 + 60},${FY - 40} h80 v32 h-80 Z" fill="#9fc6d8" stroke="${INK}"/><path d="M${X0 + 72},${FY - 40} v-30 M${X0 + 88},${FY - 40} v-34 M${X0 + 104},${FY - 40} v-30 M${X0 + 120},${FY - 40} v-34" stroke="#5e6b72" stroke-width="5"/><ellipse cx="${X0 + 100}" cy="${FY - 24}" rx="34" ry="9" fill="#7fd0f0" opacity=".5"/><text x="${X0 + 100}" y="${FY - 134}" text-anchor="middle" class="h-tiny">REACTOR</text>` +
@@ -3949,6 +4140,7 @@ const SIM = (function () {
     return o;
   }
   function carBody(p) {
+    p = dp(p);
     const c = { suv: '#5a5a5a', sedan: '#2f5f84', hyb: '#c08a2a', ev: '#eef5f0' }[p];
     return (p === 'suv' ? `<path d="M-22,0 V-14 Q-21,-17 -16,-17 H10 L16,-10 Q22,-9 23,-5 V0 Z" fill="${c}" stroke="${INK}" stroke-width=".8"/>`
       : `<path d="M-22,0 V-7 Q-19,-11 -12,-11 L-7,-17 Q0,-19 8,-17 L13,-11 Q20,-10 23,-6 V0 Z" fill="${c}" stroke="${INK}" stroke-width=".8"/>`) +
@@ -3960,7 +4152,7 @@ const SIM = (function () {
     let o = `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#bSky)"/><circle cx="960" cy="90" r="44" fill="url(#hSunG)"/><circle cx="960" cy="90" r="14" fill="#fff6d8"/>`;
     // backdrop hills, distant industry
     o += Wg(P, `<path d="M26,450 C200,412 380,444 560,422 S880,400 1074,430 L1074,${FY} L26,${FY} Z" fill="#a9b78c"/><path d="M26,500 C240,482 480,506 700,490 S960,480 1074,496 L1074,${FY} L26,${FY} Z" fill="#98ad7a"/>`);
-    if ((s.sec === 'power' && s.prod === 'ren') || (s.sec !== 'power' && s.energy === 'ppa'))
+    if ((s.sec === 'power' && dp(s.prod) === 'ren') || (s.sec !== 'power' && s.energy === 'ppa'))
       o += [[90, 486, 62], [150, 478, 70], [220, 482, 58], [930, 470, 66], [1000, 478, 56]].map(([x, y, h], k) => turbine(x, y, h, k)).join('');
     // ground and earth cutaway
     o += `<rect x="0" y="${FY}" width="${W}" height="${H - FY}" fill="#8f7354"/><rect x="0" y="${FY}" width="${W}" height="${H - FY}" fill="url(#${P}hx)"/><path d="M0,${FY} H${W}" stroke="#6f9a52" stroke-width="6"/>` +
@@ -4012,7 +4204,7 @@ const SIM = (function () {
     o += `<rect x="${(X0 + X1) / 2 - 100}" y="${RY - (s.sec === 'farm' ? 100 : 72)}" width="200" height="26" rx="3" fill="${PAPER}" stroke="${GOLD}" stroke-width="1.5"/><text x="${(X0 + X1) / 2}" y="${RY - (s.sec === 'farm' ? 82 : 54)}" text-anchor="middle" class="b-sign">${st.co.toUpperCase()}</text>`;
 
     // ── stack / roof units ──
-    const hasStack = !(s.sec === 'data' || (s.sec === 'power' && (s.prod === 'ren' || s.prod === 'nuc')) || (s.sec === 'farm' && s.prod !== 'plant') || s.sec === 'auto' && false);
+    const hasStack = !(s.sec === 'data' || (s.sec === 'power' && (dp(s.prod) === 'ren' || dp(s.prod) === 'nuc')) || (s.sec === 'farm' && dp(s.prod) !== 'plant') || s.sec === 'auto' && false);
     if (s.sec === 'data') o += [X0 + 6, X0 + 66, X0 + 336, X0 + 396].map(x => `<rect x="${x}" y="${RY - 62}" width="56" height="22" fill="#cfd6d6" stroke="${INK}"/><circle cx="${x + 14}" cy="${RY - 51}" r="8" fill="#9aa2a6"/><circle cx="${x + 42}" cy="${RY - 51}" r="8" fill="#9aa2a6"/>`).join('');
     if (hasStack) {
       const sx = X1 - 70, top = s.sec === 'power' || s.sec === 'steel' ? 150 : 220;
@@ -4121,7 +4313,7 @@ const SIM = (function () {
     const svg = $('#bPlate svg');
     smoke = new Particles($('#bSmoke', svg), 90);
     emitters = [];
-    const s = st, hasStack = !(s.sec === 'data' || (s.sec === 'power' && (s.prod === 'ren' || s.prod === 'nuc')) || (s.sec === 'farm' && s.prod !== 'plant'));
+    const s = st, hasStack = !(s.sec === 'data' || (s.sec === 'power' && (dp(s.prod) === 'ren' || dp(s.prod) === 'nuc')) || (s.sec === 'farm' && dp(s.prod) !== 'plant'));
     const top = s.sec === 'power' || s.sec === 'steel' ? 150 : 220;
     const proc = c.kt.proc + (s.energy === 'gas' ? c.kt.site : 0);
     if (hasStack && proc > 1) emitters.push({ x: X1 - 60, y: top - 6, rate: 3 + 14 * clamp(proc / 900), col: s.filt === 'yes' ? '#e6e3dc' : '#5f574d', op: s.filt === 'yes' ? .45 : .55 });
@@ -4600,10 +4792,52 @@ const SFX = (function () {
     else { note(587.3, .02, .9, { vol: .06 }); note(440, .14, 1.2, { vol: .06 }); }
   }
   const finish = ok => ok ? chord([261.6, 329.6, 392, 523.3], 0, 2.2, { type: 'triangle', vol: .045 }) : chord([196, 233.1, 293.7], 0, 2.2, { type: 'triangle', vol: .04 });
+  // THE ALIEN SURPRISE (aliens.js): an eerie theremin over a low drone and a high shimmer, with echoing blips; then a
+  // record scratch at "Just kidding." Every voice runs into one master gain so alienStop() can cut it at once.
+  let alienBus = null;
+  function alien(ms) {
+    const A = ac(); if (!A) return;
+    try {
+      alienStop();
+      const t0 = A.currentTime, T = ms / 1000, bus = A.createGain(); bus.gain.setValueAtTime(0, t0); bus.gain.linearRampToValueAtTime(1, t0 + 1.2);
+      bus.connect(A.destination); alienBus = bus;
+      const dl = A.createDelay(1), fb = A.createGain(); dl.delayTime.value = .33; fb.gain.value = .38; dl.connect(fb); fb.connect(dl); dl.connect(bus);
+      // the drone: two detuned saws, dark
+      [55, 55.7, 82.4].forEach((f, i) => { const o = A.createOscillator(), lp = A.createBiquadFilter(), g = A.createGain(); o.type = 'sawtooth'; o.frequency.value = f;
+        lp.type = 'lowpass'; lp.frequency.value = 240; g.gain.value = i < 2 ? .05 : .025; o.connect(lp); lp.connect(g); g.connect(bus); o.start(t0); o.stop(t0 + T + .2); });
+      // the theremin: a sine gliding between whole-tone notes, with vibrato, into the echo
+      const th = A.createOscillator(), vib = A.createOscillator(), vg = A.createGain(), tg = A.createGain();
+      th.type = 'sine'; vib.frequency.value = 6.2; vg.gain.value = 9; vib.connect(vg); vg.connect(th.frequency);
+      const notes = [440, 622.3, 523.3, 740, 415.3, 587.3, 493.9, 880, 554.4, 698.5, 466.2, 783.9, 392, 659.3];
+      th.frequency.setValueAtTime(notes[0], t0);
+      for (let i = 1, t = .9; t < T; i++, t += .95) th.frequency.exponentialRampToValueAtTime(notes[i % notes.length], t0 + t);
+      tg.gain.value = .07; th.connect(tg); tg.connect(bus); tg.connect(dl);
+      th.start(t0); vib.start(t0); th.stop(t0 + T + .2); vib.stop(t0 + T + .2);
+      // the shimmer: a high triangle with a tremolo
+      const sh = A.createOscillator(), tr = A.createOscillator(), trg = A.createGain(), shg = A.createGain();
+      sh.type = 'triangle'; sh.frequency.value = 1318.5; tr.frequency.value = 9; trg.gain.value = .012; shg.gain.value = .014; tr.connect(trg); trg.connect(shg.gain);
+      sh.connect(shg); shg.connect(bus); sh.start(t0); tr.start(t0); sh.stop(t0 + T + .2); tr.stop(t0 + T + .2);
+      // blips
+      for (let t = 1.2; t < T; t += .38 + Math.random() * .5) { const o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.value = 900 + Math.random() * 1400;
+        g.gain.setValueAtTime(0, t0 + t); g.gain.linearRampToValueAtTime(.03, t0 + t + .01); g.gain.exponentialRampToValueAtTime(.0005, t0 + t + .18);
+        o.connect(g); g.connect(bus); g.connect(dl); o.start(t0 + t); o.stop(t0 + t + .2); }
+    } catch (e) { /* no audio: the flash alone */ }
+  }
+  function alienStop() { if (!alienBus || !AC) return; const g = alienBus; alienBus = null; try { g.gain.cancelScheduledValues(AC.currentTime); g.gain.setValueAtTime(g.gain.value, AC.currentTime); g.gain.linearRampToValueAtTime(0, AC.currentTime + .08); setTimeout(() => g.disconnect(), 300); } catch (e) { } }
+  function zap() { note(1600, 0, .25, { type: 'square', vol: .025, cut: 3000, slide: .25 }); }
+  function scratch() {
+    const A = ac(); if (!A) return;
+    try {
+      const n = A.sampleRate * .45, buf = A.createBuffer(1, n, A.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      [0, .18].forEach((at, k) => { const src = A.createBufferSource(), bp = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime + at; src.buffer = buf;
+        bp.type = 'bandpass'; bp.Q.value = 3; bp.frequency.setValueAtTime(k ? 600 : 2600, t); bp.frequency.exponentialRampToValueAtTime(k ? 2200 : 300, t + .22);
+        g.gain.setValueAtTime(.32, t); g.gain.exponentialRampToValueAtTime(.001, t + .24); src.connect(bp); bp.connect(g); g.connect(A.destination); src.start(t); src.stop(t + .26); });
+    } catch (e) { }
+  }
   // every sound is a no-op unless this screen is the projector
   const S = { on: false };
   const gate = f => (...a) => { if (S.on) f(...a); };
-  return Object.assign(S, { siren: gate(siren), sting: gate(sting), call: gate(call), finish: gate(finish) });
+  return Object.assign(S, { siren: gate(siren), sting: gate(sting), call: gate(call), finish: gate(finish), alien: gate(alien), alienStop, zap: gate(zap), scratch: gate(scratch) });
 })();
 
 // RUN THE YEARS: the whole class plays 30 years on the simulation engine. In this prototype every student is a
@@ -4907,9 +5141,9 @@ const SFX = (function () {
     for (const b of C.biz) rows.push([glyph('factory', 14), b.name, SECN[b.sec] + (b.open ? '' : ' · CLOSED'), bizSummary(b), b.last && b.open ? Math.round(b.last.kt.total) + ' kt' : '—', b.open ? fmt$(b.cash) : 'closed']);
     box.innerHTML = `<div class="r-table" role="region" aria-label="Class roster" tabindex="0"><table><thead><tr><th></th><th>Who</th><th>Choices</th><th>CO₂ / yr</th><th>Cash</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b><small>${r[2]}</small></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>`;
   }
-  const HHL = { heat: { gas: 'gas furnace', hp: 'heat pump' }, car: { none: 'bus & bike', sedan: 'gas sedan', suv: 'SUV', hyb: 'hybrid', ev: 'EV' }, diet: { meat: 'lots of meat', mixed: 'some meat', veg: 'vegetarian', vegan: 'vegan' }, sol: { none: '', pv: 'solar', pvb: 'solar + battery' }, ins: { basic: '', up: 'insulated' } };
+  const HHL = { heat: { gas: 'gas furnace', hp: 'heat pump', hp2: 'cold-climate heat pump' }, car: { none: 'bus & bike', sedan: 'gas sedan', suv: 'SUV', hyb: 'hybrid', ev: 'EV', ev2: 'next-gen EV', av: 'self-driving EV' }, diet: { meat: 'lots of meat', mixed: 'some meat', veg: 'vegetarian', vegan: 'vegan' }, sol: { none: '', pv: 'solar', pvb: 'solar + battery' }, ins: { basic: '', up: 'insulated' } };
   const hhSummary = h => [HHL.heat[h.heat], HHL.car[h.car], HHL.diet[h.diet], HHL.sol[h.sol], HHL.ins[h.ins]].filter(Boolean).join(', ');
-  const PRODL = { coal: 'coal', gas: 'gas', ren: 'wind + solar', nuc: 'nuclear', bf: 'blast furnace', eaf: 'scrap EAF', h2: 'hydrogen steel', beef: 'beef', dairy: 'dairy', crops: 'vegetables', plant: 'plant-based', suv: 'SUVs', sedan: 'sedans', hyb: 'hybrids', ev: 'EVs', cloud: 'cloud', ai: 'AI training' };
+  const PRODL = { coal: 'coal', gas: 'gas', ren: 'wind + solar', nuc: 'nuclear', bf: 'blast furnace', eaf: 'scrap EAF', h2: 'hydrogen steel', beef: 'beef', dairy: 'dairy', crops: 'vegetables', plant: 'plant-based', suv: 'SUVs', sedan: 'sedans', hyb: 'hybrids', ev: 'EVs', cloud: 'cloud', ai: 'AI training' , geo: 'geothermal', fusion: 'fusion', gcem: 'low-carbon cement', mox: 'electric steel', vert: 'a vertical farm', cult: 'cultivated meat', ebus: 'electric buses & trucks', robo: 'robotaxis', eco: 'efficient chips', quant: 'quantum computing' };
   const bizSummary = b => [PRODL[b.prod], b.ccs === 'yes' ? (b.sec === 'farm' ? 'digester' : 'carbon capture') : '', b.energy && b.sec !== 'power' ? { grid: '', gas: 'gas on site', solar: 'solar', ppa: 'wind contract' }[b.energy] : '', b.safe === 'cut' ? 'cuts corners' : ''].filter(Boolean).join(', ');
 
   // ── overlays ──
@@ -4950,7 +5184,7 @@ const SFX = (function () {
   function showDeal(o) {
     const C = R.C;
     const chip = (g, name, sub, i) => `<div class="r-chip" style="animation-delay:${i * 35}ms">${glyph(g, 16)}<div><b>${name}</b><small>${sub}</small></div></div>`;
-    const built = { hp: C.hh.filter(h => h.heat === 'hp').length, ev: C.hh.filter(h => h.car === 'ev').length, sol: C.hh.filter(h => h.sol !== 'none').length, veg: C.hh.filter(h => h.diet === 'veg' || h.diet === 'vegan').length,
+    const built = { hp: C.hh.filter(h => h.heat !== 'gas').length, ev: C.hh.filter(h => SIM.isEV(h.car)).length, sol: C.hh.filter(h => h.sol !== 'none').length, veg: C.hh.filter(h => h.diet === 'veg' || h.diet === 'vegan').length,
       clean: C.biz.filter(b => ['ren', 'eaf', 'h2', 'crops', 'plant', 'ev', 'cloud'].includes(b.prod)).length, cut: C.biz.filter(b => b.safe === 'cut').length };
     let i = 0;
     overlay(head('STEP 1 · THE CLASS IS DEALT', `${C.hh.length + C.biz.length + C.gov.length} students, three roles`, (o && o.sub) || 'Each student sees only their own card. Households and companies build while the government drafts its first laws.') +
@@ -4967,7 +5201,8 @@ const SFX = (function () {
   function showVote(rec, o) {
     const y = rec.year;
     newscast(rec.mid ? { show: `MIDTERM SESSION · ${y}`, title: `Midterm Session <em>${y}</em>`, sub: 'Halfway through the decade, the government reopens three laws. Everything else stays.' }
-      : rec.extras ? { show: `A NEW GOVERNMENT · ${y}`, title: `A New Government <em>${y}</em>`, sub: 'The voters spoke. The new government votes again, with six more bills on the table.' }
+      : rec.extras ? (rec.stay ? { show: `THE GOVERNMENT MEETS · ${y}`, title: `Re-elected <em>${y}</em>`, sub: `The voters kept the government. It updates every law, with ${rec.fresh || 'new'} new bills on the table.` }
+        : { show: `A NEW GOVERNMENT · ${y}`, title: `A New Government <em>${y}</em>`, sub: `The voters spoke. The new government votes on every law, with ${rec.fresh || 'new'} new bills on the table.` })
       : { show: `DECISION NIGHT · ${y}`, title: `Decision Night <em>${y}</em>`, sub: 'The government votes on the first climate laws. Households and companies will live with them for the next ten years.' },
       () => showVote0(rec, o));
   }
@@ -4976,7 +5211,7 @@ const SFX = (function () {
     const n = C.gov.length;
     const res = b => b.kind === 'level' ? `$${b.result}/t` : b.kind === 'yn' ? (b.result ? 'PASSED' : 'FAILED') : ['Dividend', 'Subsidies', 'Pay debt'][b.opts.indexOf(b.result)];
     if (n && typeof CHAMBER !== 'undefined') {     // the chamber: bill by bill, every member raises a placard
-      overlay(head(rec.mid ? `YEAR ${rec.year} · MIDTERM SESSION` : extras ? 'A NEW GOVERNMENT' : 'STEP 2 · THE GOVERNMENT VOTES', rec.mid ? 'Three laws, reopened' : extras ? 'The new government votes' : 'The first laws', rec.mid ? 'Halfway through the decade, the government reopened the carbon tax and the two bills the polls asked about most. Everything else stays.' : extras ? 'New members, chosen from the voters, vote on every law again, with six more bills on the table.' : `${n} members vote on every bill. The carbon tax is set by the middle (median) vote; every other bill needs a majority.`) +
+      overlay(head(rec.mid ? `YEAR ${rec.year} · MIDTERM SESSION` : extras ? (rec.stay ? 'THE GOVERNMENT MEETS' : 'A NEW GOVERNMENT') : 'STEP 2 · THE GOVERNMENT VOTES', rec.mid ? 'The agenda, and new bills' : extras ? (rec.stay ? 'Every law, updated' : 'The new government votes') : 'The first laws', rec.mid ? 'Halfway through the decade, the government reopened the carbon tax and the two bills the polls asked about most, and took up the new bills. Everything else stays.' : extras ? (rec.stay ? 'The re-elected government updates every law' : 'New members, chosen from the voters, vote on every law again') + `, with ${rec.fresh || 'new'} new bills on the table.` : `${n} members vote on every bill. The carbon tax is set by the middle (median) vote; every other bill needs a majority.`) +
         `<div class="r-cham"><div class="r-chplate" id="rCh"></div><div class="r-chlist">${rec.bills.map((b, i) => `<div class="r-chb" data-i="${i}"><b>${b.title}${BILLS_X(b) ? '<em>NEW</em>' : ''}</b><span class="r-chr"></span></div>`).join('')}</div></div>` +
         act({ ...o, wait: o && o.onGo }, 'Announce the laws ▸', '<span class="r-note" id="rVoteNote">Votes coming in…</span><button class="btn ghost" id="rChSkip">Show every result ▸▸</button>'), () => {
         $('#rCard').classList.add('wide');
@@ -4999,7 +5234,7 @@ const SFX = (function () {
       return;
     }
     const vote = (b, v) => b.kind === 'level' ? `<span class="r-vp">$${v}</span>` : b.kind === 'yn' ? `<span class="r-vd ${v ? 'y' : 'n'}" aria-label="${v ? 'yes' : 'no'}">${v ? '✓' : '✕'}</span>` : `<span class="r-vd p${v}">${'DSP'[v]}</span>`;
-    overlay(head(rec.mid ? `YEAR ${rec.year} · MIDTERM SESSION` : extras ? 'A NEW GOVERNMENT' : 'STEP 2 · THE GOVERNMENT VOTES', rec.mid ? 'Three laws, reopened' : extras ? 'The new government votes' : 'The first laws', rec.mid ? 'Halfway through the decade, the government reopened the carbon tax and the two bills the polls asked about most. Everything else stays.' : extras ? 'New members, chosen from the voters, vote on every law again, with six more bills on the table.' : `${n} members vote on every bill. The carbon tax is set by the middle (median) vote.`) +
+    overlay(head(rec.mid ? `YEAR ${rec.year} · MIDTERM SESSION` : extras ? (rec.stay ? 'THE GOVERNMENT MEETS' : 'A NEW GOVERNMENT') : 'STEP 2 · THE GOVERNMENT VOTES', rec.mid ? 'The agenda, and new bills' : extras ? (rec.stay ? 'Every law, updated' : 'The new government votes') : 'The first laws', rec.mid ? 'Halfway through the decade, the government reopened the carbon tax and the two bills the polls asked about most, and took up the new bills. Everything else stays.' : extras ? (rec.stay ? 'The re-elected government updates every law' : 'New members, chosen from the voters, vote on every law again') + `, with ${rec.fresh || 'new'} new bills on the table.` : `${n} members vote on every bill. The carbon tax is set by the middle (median) vote.`) +
       `<div class="r-bills">${rec.bills.map((b, i) => `<div class="r-bill${BILLS_X(b) ? ' x' : ''}" data-i="${i}"><div class="r-bt1"><b>${b.title}</b>${BILLS_X(b) ? '<em>NEW</em>' : ''}<small>${b.q}</small></div><div class="r-bv">${b.votes.map(v => `<span class="r-vs">${vote(b, v)}</span>`).join('')}</div><div class="r-bres ${b.kind === 'yn' ? (b.result ? 'pass' : 'fail') : 'set'}">${res(b)}</div></div>`).join('')}</div>
       ${act({ ...o, wait: o && o.onGo }, 'Announce the laws ▸', '<span class="r-note" id="rVoteNote">Votes coming in…</span>')}`, () => {
       const rows = $$('.r-bill');
@@ -5023,17 +5258,18 @@ const SFX = (function () {
   const lawLine = p => [p.tax ? `$${p.tax}/t carbon tax` : 'no carbon tax', p.cap ? 'cap-and-trade' : '', p.evRebate ? 'EV rebates' : '', p.cleanStd ? 'clean power standard' : '', p.border ? 'border tariff' : '', p.seaWall ? 'flood walls' : ''].filter(Boolean).join(', ');
 
   const CH = {
-    heat: v => [v === 'hp' ? 'hp' : 'home', v === 'hp' ? 'installed a heat pump' : 'went back to gas heat'], ins: () => ['ins', 'insulated the attic and walls'],
-    sol: v => ['sun', v === 'pvb' ? 'added solar and a battery' : 'put solar on the roof'], car: v => [v === 'ev' ? 'ev' : 'car', { ev: 'bought an electric car', hyb: 'bought a hybrid', sedan: 'bought a gas sedan', suv: 'bought an SUV', none: 'sold the car' }[v]],
+    heat: v => [v !== 'gas' ? 'hp' : 'home', v === 'hp2' ? 'installed a cold-climate heat pump' : v === 'hp' ? 'installed a heat pump' : 'went back to gas heat'], ins: () => ['ins', 'insulated the attic and walls'],
+    sol: v => ['sun', v === 'pvb' ? 'added solar and a battery' : 'put solar on the roof'], car: v => [SIM.isEV(v) ? 'ev' : 'car', { ev: 'bought an electric car', ev2: 'bought a next-gen electric car', av: 'bought a self-driving car', hyb: 'bought a hybrid', sedan: 'bought a gas sedan', suv: 'bought an SUV', none: 'sold the car' }[v]],
+    gear: (v, b, old) => { const nw = SIM.gearOf({ gear: v }).filter(k => !String(old || '').includes(k)); return ['home', nw.length ? 'bought ' + nw.map(k => SIM.GEAR[k][0].toLowerCase()).join(' and ') : 'changed its gadgets']; },
     diet: v => ['leaf', { mixed: 'cut back on meat', veg: 'went vegetarian', vegan: 'went vegan', meat: 'ate more meat' }[v]], th: v => ['therm', `set the thermostat to ${v}°F`], fly: v => ['plane', 'flew less'],
-    prod: (v, b) => [v === 'ren' || v === 'nuc' ? 'wind' : 'factory', `switched to ${PRODL[v]}`], energy: v => ['sun', { grid: 'went back to the grid', gas: 'started burning gas on site', solar: 'built solar on site', ppa: 'signed a wind contract' }[v]],
+    prod: (v, b) => [v === 'ren' || v === 'nuc' || v === 'geo' || v === 'fusion' ? 'wind' : 'factory', `switched to ${PRODL[v] || v}`], energy: v => ['sun', { grid: 'went back to the grid', gas: 'started burning gas on site', solar: 'built solar on site', ppa: 'signed a wind contract' }[v]],
     filt: v => ['shield', v === 'yes' ? 'installed smoke scrubbers' : 'removed its scrubbers'], ccs: (v, b) => ['co2', v === 'yes' ? (b && b.sec === 'farm' ? 'built a methane digester' : 'built carbon capture') : 'shut its carbon capture'],
     fleet: v => [v === 'ev' ? 'ev' : 'car', v === 'ev' ? 'electrified its trucks' : 'went back to diesel trucks'], safe: v => [v === 'cut' ? 'warn' : 'shield', { cut: 'started cutting safety corners', code: 'brought safety up to code', plus: 'went beyond the safety code' }[v]],
   };
   function showReact(log, kind, o) {
     const C = R.C;
-    const line = (who, k, v, b) => { const [g, t] = CH[k](v, b); return `<li>${glyph(g, 16)}<span><b>${who}</b> ${t}</span></li>`; };
-    const hh = log.hh.flatMap(([h, ch]) => ch.map(([k, , v]) => line(h.name.replace(' household', ''), k, v))), bz = log.biz.flatMap(([b, ch]) => ch.map(([k, , v]) => line(b.name, k, v, b)));
+    const line = (who, k, v, b, old) => { if (!CH[k]) return ''; const [g, t] = CH[k](v, b, old); return `<li>${glyph(g, 16)}<span><b>${who}</b> ${t}</span></li>`; };
+    const hh = log.hh.flatMap(([h, ch]) => ch.map(([k, o0, v]) => line(h.name.replace(' household', ''), k, v, null, o0))), bz = log.biz.flatMap(([b, ch]) => ch.map(([k, , v]) => line(b.name, k, v, b)));
     const list = (a) => a.length ? `<ul class="r-acts">${a.slice(0, 9).join('')}${a.length > 9 ? `<li class="more">+ ${a.length - 9} more changes</li>` : ''}</ul>` : '<p class="r-note">No changes this time.</p>';
     overlay(head(kind === 'first' ? 'STEP 3 · EVERYONE REACTS' : kind === 'mid' ? `YEAR ${C.year} · MIDTERM` : `YEAR ${C.year} · EVERYONE REACTS`, kind === 'first' ? 'The laws are announced. Plans change.' : kind === 'mid' ? 'One change each' : 'Ten years in: everyone updates their plans',
       kind === 'first' ? 'Households and companies get one quick chance to adjust before the years start.' : kind === 'mid' ? 'At the midterm, each household and company could make a single change. Here is who did.' : 'Prices, rebates and the carbon price are now known. Here is what the class changed.') +
@@ -5712,6 +5948,233 @@ const EMERG = (function () {
   return { story, results, refresh, clock, close, isOpen };
 })();
 
+// THE ALIEN SURPRISE (Nov 30 2026, Ryan: "add a fun moment about halfway through the game ... between elections, but not too
+// close to the actual disaster ... a fake alien invasion"). Once a game the host's clock opens a short 'aliens' phase
+// (live.js picks the year). Every screen plays the same 21-second sequence from the phase's start time, so they stay in step:
+//   0.0 s  the screen flashes a greenish blue; eerie music starts (projector only, SFX.alien)
+//   1.8 s  flying saucers swoop in over a city skyline and fire beams at it; buildings burst and go dark
+//   5.2 s  a pop-up on every screen: what would you like to do? (five choices, ten seconds, nothing is sent or scored)
+//  15.2 s  everything vanishes with a record scratch: a huge "Just kidding."
+//  19.2 s  "Going back to the real game ▸", then the overlay fades and the host's clock returns the game to the same year.
+'use strict';
+const ALIENS = (function () {
+  const TOTAL = 21000, T_ATTACK = 1800, T_POP = 5200, T_JOKE = 15200, T_BACK = 19200;
+  const CHOICES = ['Nothing. Try to make friends with the aliens.', 'Put a tax on the number of aliens.', 'Subsidize the nice aliens.',
+    'Put a cap-and-trade system in place for the number of aliens allowed to attack.', 'Ban alien attacks.'];
+  let el = null, raf = 0, t0 = 0, flags = {}, saucers = [], bldgs = [], svg = null, lastShot = 0;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function defs() {
+    return `<defs>
+      <linearGradient id="alMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fa"/><stop offset=".45" stop-color="#aab7c1"/><stop offset=".55" stop-color="#6f7f8b"/><stop offset="1" stop-color="#3b4852"/></linearGradient>
+      <radialGradient id="alGlass" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e9fff8" stop-opacity=".95"/><stop offset=".45" stop-color="#7fe3d0" stop-opacity=".75"/><stop offset="1" stop-color="#1f6f72" stop-opacity=".85"/></radialGradient>
+      <radialGradient id="alGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b9ffe0" stop-opacity=".95"/><stop offset=".5" stop-color="#4dffb8" stop-opacity=".45"/><stop offset="1" stop-color="#4dffb8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="alBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ffe9" stop-opacity=".9"/><stop offset=".35" stop-color="#5dffc0" stop-opacity=".55"/><stop offset="1" stop-color="#2effb0" stop-opacity=".05"/></linearGradient>
+      <radialGradient id="alBoom" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#fff3a8"/><stop offset=".55" stop-color="#ff9a3c" stop-opacity=".85"/><stop offset="1" stop-color="#ff4d1f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="alSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03141c" stop-opacity=".97"/><stop offset=".6" stop-color="#06303a" stop-opacity=".93"/><stop offset="1" stop-color="#0b4a4a" stop-opacity=".9"/></linearGradient>
+      <symbol id="alUFO" viewBox="-90 -60 180 110" overflow="visible">
+        <ellipse cx="0" cy="20" rx="62" ry="16" fill="url(#alGlow)"/>
+        <ellipse cx="0" cy="6" rx="84" ry="20" fill="url(#alMetal)" stroke="#26333c" stroke-width="2"/>
+        <ellipse cx="0" cy="10" rx="84" ry="8" fill="#56656f" stroke="#26333c" stroke-width="1.5"/>
+        <path d="M-40,-2 A40,36 0 0 1 40,-2 Z" fill="url(#alGlass)" stroke="#26333c" stroke-width="2"/>
+        <ellipse cx="0" cy="-20" rx="11" ry="13" fill="#7fd98c"/><path d="M-11,-8 Q0,-2 11,-8 L9,-2 H-9 Z" fill="#6cc779"/>
+        <ellipse cx="-5" cy="-21" rx="4.6" ry="2.6" transform="rotate(25 -5 -21)" fill="#0b1014"/><ellipse cx="5" cy="-21" rx="4.6" ry="2.6" transform="rotate(-25 5 -21)" fill="#0b1014"/>
+        <path d="M-26,-22 Q-18,-34 -4,-36" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+        ${[-66, -44, -22, 0, 22, 44, 66].map((x, i) => `<circle class="al-lt" style="animation-delay:${i * 90}ms" cx="${x}" cy="${12 - Math.abs(x) * .05}" r="4" fill="#7dfff0"/>`).join('')}
+      </symbol></defs>`;
+  }
+  // a skyline across the bottom of the scene: towers with lit windows, a dome, a bridge
+  function city(g) {
+    bldgs = [];
+    let x = -20;
+    const H = 900, base = 900;
+    mk('rect', { x: -40, y: 860, width: 1700, height: 60, fill: '#04161b' }, g);
+    while (x < 1640) {
+      const w = rnd(56, 120), h = rnd(120, 330), b = mk('g', { class: 'al-b' }, g);
+      mk('rect', { x, y: base - h, width: w, height: h, fill: '#0c2229', stroke: '#1f4a52', 'stroke-width': 1.5 }, b);
+      if (Math.random() < .3) mk('path', { d: `M${x + w / 2},${base - h} V${base - h - rnd(24, 60)}`, stroke: '#1f4a52', 'stroke-width': 3 }, b);
+      const win = mk('g', { class: 'al-win' }, b);
+      for (let yy = base - h + 14; yy < base - 18; yy += 22) for (let xx = x + 10; xx < x + w - 14; xx += 18) if (Math.random() < .62) mk('rect', { x: xx, y: yy, width: 8, height: 11, fill: Math.random() < .2 ? '#fff1b0' : '#ffd770', opacity: rnd(.45, .95) }, win);
+      bldgs.push({ x: x + w / 2, top: base - h, w, g: b, hit: 0 });
+      x += w + rnd(6, 20);
+    }
+  }
+  function makeSaucers(g) {
+    saucers = [];
+    for (let i = 0; i < 7; i++) {
+      const s = rnd(.55, 1.25), node = mk('g', {}, g);
+      const beam = mk('polygon', { points: '0,0', fill: 'url(#alBeam)', class: 'al-beam', opacity: 0 }, node);
+      mk('use', { href: '#alUFO', x: -90 * s, y: -60 * s, width: 180 * s, height: 110 * s, class: 'al-u' }, node);
+      saucers.push({ node, beam, s, cx: rnd(160, 1440), cy: rnd(120, 430), ax: rnd(160, 420), ay: rnd(30, 90), w: rnd(.35, .75) * (Math.random() < .5 ? -1 : 1), ph: rnd(0, 6.28),
+        enter: T_ATTACK + i * 260, from: Math.random() < .5 ? -260 : 1860, x: 0, y: 0, fireUntil: 0, target: null });
+    }
+  }
+  function boom(b) {
+    const g = mk('g', { class: 'al-boom' }, svg.querySelector('[data-al-fx]'));
+    mk('circle', { cx: b.x, cy: b.top + 10, r: 70, fill: 'url(#alBoom)' }, g);
+    mk('circle', { cx: b.x, cy: b.top + 10, r: 30, fill: 'none', stroke: '#fff6c8', 'stroke-width': 4, class: 'al-ring' }, g);
+    for (let k = 0; k < 7; k++) { const a = rnd(0, 6.28), d = rnd(40, 110); mk('rect', { x: b.x, y: b.top, width: rnd(4, 9), height: rnd(4, 9), fill: '#ffb347', class: 'al-deb', style: `--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 30}px` }, g); }
+    setTimeout(() => g.remove(), 1400);
+    b.hit++; const w = b.g.querySelector('.al-win'); if (w) w.style.opacity = Math.max(0, 1 - b.hit * .5);
+    b.g.querySelector('rect').setAttribute('fill', b.hit > 1 ? '#1d1410' : '#16201f');
+  }
+  function frame() {
+    if (!el) return;
+    const t = Date.now() - t0;
+    if (t >= TOTAL) { close(); return; }
+    if (t >= T_JOKE && !flags.joke) joke();
+    if (t >= T_BACK && !flags.back) back();
+    if (t >= T_POP && t < T_JOKE && !flags.pop) popup(T_JOKE - t);
+    if (t < T_JOKE) {
+      const tt = t / 1000;
+      saucers.forEach(S => {
+        let x = S.cx + S.ax * Math.sin(S.w * tt + S.ph), y = S.cy + S.ay * Math.sin(2 * S.w * tt + S.ph * .7);
+        if (t < S.enter + 1400) { const k = Math.max(0, Math.min(1, (t - S.enter) / 1400)), e = 1 - Math.pow(1 - k, 3); x = S.from + (x - S.from) * e; y = -120 + (y + 120) * e; }
+        const tilt = Math.cos(S.w * tt + S.ph) * S.w * 14;
+        S.x = x; S.y = y;
+        S.node.querySelector('.al-u').setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
+        if (S.fireUntil > t && S.target) {
+          const gx = S.target.x, gy = S.target.top + 8;
+          S.beam.setAttribute('points', `${x - 16 * S.s},${y + 18 * S.s} ${x + 16 * S.s},${y + 18 * S.s} ${gx + 46},${gy} ${gx - 46},${gy}`);
+          S.beam.setAttribute('opacity', (.65 + Math.random() * .35).toFixed(2));
+        } else if (S.target) { boom(S.target); S.target = null; S.beam.setAttribute('opacity', 0); }
+      });
+      // a new shot every 0.3 s or so: a saucer that is on screen picks the nearest building below it
+      if (t > T_ATTACK + 900 && t - lastShot > 300) {
+        lastShot = t;
+        const free = saucers.filter(S => !S.target && t > S.enter + 1400 && S.x > 0 && S.x < 1600);
+        if (free.length) { const S = free[Math.floor(Math.random() * free.length)];
+          let best = null; bldgs.forEach(b => { const d = Math.abs(b.x - S.x); if (!best || d < best.d) best = { b, d }; });
+          if (best && best.d < 260) { S.target = best.b; S.fireUntil = t + 520; if (typeof SFX !== 'undefined' && SFX.zap) SFX.zap(); } }
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function popup(left) {
+    flags.pop = 1;
+    const p = document.createElement('div'); p.className = 'al-pop';
+    p.innerHTML = `<div class="al-pk">INCOMING TRANSMISSION</div><h3>Unidentified craft are attacking the city!</h3><p>What would you like to do?</p>
+      <div class="al-opts">${CHOICES.map((c, i) => `<button type="button" class="al-o" data-i="${i}"><i>${'ABCDE'[i]}</i><span>${c}</span></button>`).join('')}</div>
+      <div class="al-bar"><b style="animation-duration:${Math.max(1, left)}ms"></b></div>`;
+    el.appendChild(p);
+    p.querySelectorAll('.al-o').forEach(b => b.onclick = () => { p.querySelectorAll('.al-o').forEach(x => x.classList.toggle('on', x === b)); });
+  }
+  function joke() {
+    flags.joke = 1; if (typeof SFX !== 'undefined' && SFX.alienStop) SFX.alienStop(); if (typeof SFX !== 'undefined' && SFX.scratch) SFX.scratch();
+    el.classList.add('joke');
+    el.querySelectorAll('.al-pop,.al-scene,.al-tint').forEach(x => x.remove());
+    const j = document.createElement('div'); j.className = 'al-joke'; j.innerHTML = '<b>Just kidding.</b><span data-al-back></span>';
+    el.appendChild(j);
+  }
+  function back() { flags.back = 1; const s = el.querySelector('[data-al-back]'); if (s) { s.textContent = 'Going back to the real game ▸'; s.classList.add('on'); } }
+
+  function play(root, start) {
+    if (el && el.isConnected) return;
+    t0 = start || Date.now(); flags = {}; lastShot = 0;
+    const t = Date.now() - t0; if (t >= TOTAL) return;
+    el = document.createElement('div'); el.className = 'al-layer';
+    el.innerHTML = `<div class="al-tint"></div><svg class="al-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${defs()}
+      <rect width="1600" height="900" fill="url(#alSky)"/>${Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 233) % 1600}" cy="${(i * 97) % 520}" r="${i % 5 ? 1 : 1.8}" fill="#d9fff4" opacity="${.3 + (i % 4) * .15}"/>`).join('')}
+      <g data-al-city></g><g data-al-ufo></g><g data-al-fx></g></svg>${t < T_ATTACK ? '<div class="al-flash"></div>' : ''}`;
+    root.appendChild(el);
+    svg = el.querySelector('.al-scene');
+    city(svg.querySelector('[data-al-city]')); makeSaucers(svg.querySelector('[data-al-ufo]'));
+    if (t < 2000 && typeof SFX !== 'undefined' && SFX.alien) SFX.alien(T_JOKE - t);
+    if (t >= T_JOKE) { joke(); if (t >= T_BACK) back(); }
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+  }
+  function close() { cancelAnimationFrame(raf); raf = 0; if (typeof SFX !== 'undefined' && SFX.alienStop) SFX.alienStop(); if (el) { const e = el; el = null; e.classList.add('out'); setTimeout(() => e.remove(), 700); } }
+  const isOpen = () => !!(el && el.isConnected);
+  return { play, close, isOpen, TOTAL };
+})();
+window.__ALIENS = ALIENS;   // for debugging from the console
+
+// THE GAME CONSOLE EASTER EGG (Nov 30 2026, Ryan: "a video game system ... if they purchase that they can choose to play a really
+// simple game on a portion of their screen between rounds"). A household that owns the console sees a small "Play" button in the
+// corner while it has nothing to decide; it opens "Sunbeam Catcher" in a corner window: slide the solar panel (mouse, finger or
+// arrow keys) to catch sunbeams and dodge smog. Three lives; the best score stays on this laptop. Nothing is sent or scored.
+'use strict';
+const ARCADE = (function () {
+  let root = null, btn = null, win = null, cv = null, g = null, raf = 0, S = null;
+  const W = 340, H = 210, BEST = 'c56:arcade:best';
+  const best = () => { try { return +localStorage.getItem(BEST) || 0; } catch (e) { return 0; } };
+  const setBest = v => { try { localStorage.setItem(BEST, String(v)); } catch (e) { } };
+  function allow(ok, r) {
+    if (r && r !== root) { root = r; if (btn) btn.remove(); btn = null; }
+    if (!root) return;
+    if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ar-btn'; btn.innerHTML = '<i></i>Play a game'; btn.onclick = () => win ? close() : open(); root.appendChild(btn); }
+    btn.hidden = !ok;
+    if (!ok && win) close();
+  }
+  function open() {
+    win = document.createElement('div'); win.className = 'ar-win';
+    win.innerHTML = `<div class="ar-top"><b>SUNBEAM CATCHER</b><span data-ar-sc>Score 0 · Best ${best()}</span><button type="button" class="ar-x" aria-label="Close">×</button></div><canvas width="${W * 2}" height="${H * 2}"></canvas>
+      <div class="ar-tip">Slide the solar panel: mouse, finger, or ← →. Catch sunbeams, dodge smog.</div>`;
+    root.appendChild(win);
+    win.querySelector('.ar-x').onclick = close;
+    cv = win.querySelector('canvas'); g = cv.getContext('2d'); g.scale(2, 2);
+    const mv = e => { const r = cv.getBoundingClientRect(), x = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / r.width * W; if (S) S.px = Math.max(28, Math.min(W - 28, x)); };
+    cv.addEventListener('mousemove', mv); cv.addEventListener('touchmove', e => { mv(e); e.preventDefault(); }, { passive: false });
+    cv.addEventListener('click', () => { if (S && S.over) start(); });
+    window.addEventListener('keydown', keys, true); window.addEventListener('keyup', keys, true);
+    start();
+  }
+  function keys(e) {
+    if (!win || !S) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.stopPropagation(); e.preventDefault(); S.k[e.key] = e.type === 'keydown'; }
+    if ((e.key === ' ' || e.key === 'Enter') && S.over && e.type === 'keydown') { e.stopPropagation(); e.preventDefault(); start(); }
+  }
+  function start() { S = { px: W / 2, drops: [], t: 0, next: .4, score: 0, lives: 3, over: false, k: {}, flash: 0, last: performance.now() }; cancelAnimationFrame(raf); raf = requestAnimationFrame(step); }
+  function step(now) {
+    if (!win) return;
+    const dt = Math.min(.05, (now - S.last) / 1000); S.last = now;
+    if (!S.over) {
+      S.t += dt; S.next -= dt;
+      if (S.k.ArrowLeft) S.px = Math.max(28, S.px - 260 * dt); if (S.k.ArrowRight) S.px = Math.min(W - 28, S.px + 260 * dt);
+      const speed = 70 + S.t * 4;
+      if (S.next <= 0) { S.next = Math.max(.28, .75 - S.t * .01); S.drops.push({ x: 16 + Math.random() * (W - 32), y: -10, sun: Math.random() < .68, v: speed * (.8 + Math.random() * .5), r: 0 }); }
+      for (const d of S.drops) {
+        d.y += d.v * dt; d.r += dt * 2;
+        if (!d.done && d.y > H - 30 && d.y < H - 14 && Math.abs(d.x - S.px) < 30) { d.done = 1; if (d.sun) S.score++; else { S.lives--; S.flash = .3; } }
+      }
+      S.drops = S.drops.filter(d => !d.done && d.y < H + 20);
+      if (S.lives <= 0) { S.over = true; if (S.score > best()) setBest(S.score); }
+      S.flash = Math.max(0, S.flash - dt);
+    }
+    draw();
+    const sc = win.querySelector('[data-ar-sc]'); if (sc) sc.textContent = `Score ${S.score} · Best ${Math.max(best(), S.score)}`;
+    raf = requestAnimationFrame(step);
+  }
+  function draw() {
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#8fc4ea'); sky.addColorStop(1, '#f6e7c1');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#7fae5a'; g.fillRect(0, H - 12, W, 12);
+    for (const d of S.drops) {
+      if (d.sun) {
+        g.save(); g.translate(d.x, d.y); g.rotate(d.r); g.strokeStyle = '#f2b632'; g.lineWidth = 2;
+        for (let i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.beginPath(); g.moveTo(9, 0); g.lineTo(14, 0); g.stroke(); }
+        g.restore(); g.fillStyle = '#ffd34a'; g.beginPath(); g.arc(d.x, d.y, 8, 0, 7); g.fill();
+      } else {
+        g.fillStyle = 'rgba(80,78,72,.85)'; [[-8, 2, 9], [3, -3, 10], [10, 3, 8]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(d.x + dx, d.y + dy, r, 0, 7); g.fill(); });
+      }
+    }
+    // the solar panel
+    g.save(); g.translate(S.px, H - 20); g.fillStyle = '#2c4a6e'; g.strokeStyle = '#c8d6e4'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(-28, 4); g.lineTo(28, 4); g.lineTo(24, -6); g.lineTo(-24, -6); g.closePath(); g.fill(); g.stroke();
+    for (let i = -18; i <= 18; i += 12) { g.beginPath(); g.moveTo(i, 4); g.lineTo(i * .86, -6); g.stroke(); }
+    g.fillStyle = '#5a5248'; g.fillRect(-2, 4, 4, 8); g.restore();
+    g.fillStyle = '#a8483f'; for (let i = 0; i < S.lives; i++) { g.beginPath(); g.arc(W - 14 - i * 14, 14, 5, 0, 7); g.fill(); }
+    if (S.flash) { g.fillStyle = `rgba(80,78,72,${S.flash})`; g.fillRect(0, 0, W, H); }
+    if (S.over) { g.fillStyle = 'rgba(27,38,64,.78)'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.textAlign = 'center';
+      g.font = '900 22px Merriweather, Georgia, serif'; g.fillText('Game over: ' + S.score, W / 2, H / 2 - 6);
+      g.font = '600 12px Inter, sans-serif'; g.fillText('Click (or press space) to play again', W / 2, H / 2 + 18); }
+  }
+  function close() { cancelAnimationFrame(raf); raf = 0; window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keys, true); if (win) win.remove(); win = null; S = null; }
+  return { allow, close };
+})();
+
 // HOW CAP-AND-TRADE WORKS (Nov 25 2026, Ryan: "add some additional explanation and visuals for the cap-and-trade system").
 // A five-step illustrated explainer, opened from the government's ballot (the cap-and-trade bill), the companies' permit
 // market, and the projector's host bar. Step 3 is a two-company market the student can play with: drag the permit price and
@@ -5965,7 +6428,7 @@ window.FIN56 = function (K) {
     const arrow = n => `<div class="fn-arrow" style="animation-delay:${n * 260 + 130}ms"></div>`;
     return { html: head('2056 · FROM CHOICES TO CLIMATE', 'Thirty years, link by link', 'How the class’s choices became emissions, how the emissions thickened the air, and how the warming came back to the people who made it.') +
       `<div class="fn-chain">
-        ${link(0, 'home', 'Choices', `${count(C.hh, x => x.heat === 'hp')} of ${nH}`, `<p>homes heat with a heat pump · ${count(C.hh, x => x.car === 'ev')} drive electric · ${count(C.hh, x => x.sol !== 'none')} have solar · ${count(C.biz, b => b.sec === 'power' && b.open && (b.prod === 'ren' || b.prod === 'nuc'))} clean power companies · laws in force: ${laws.length ? laws.map(id => LAWT[id]).join(', ') : 'none'}</p>`)}${arrow(0)}
+        ${link(0, 'home', 'Choices', `${count(C.hh, x => x.heat !== 'gas')} of ${nH}`, `<p>homes heat with a heat pump · ${count(C.hh, x => SIM.isEV(x.car))} drive electric · ${count(C.hh, x => x.sol !== 'none')} have solar · ${count(C.biz, b => b.sec === 'power' && b.open && (b.prod === 'ren' || b.prod === 'nuc'))} clean power companies · laws in force: ${laws.length ? laws.map(id => LAWT[id]).join(', ') : 'none'}</p>`)}${arrow(0)}
         ${link(1, 'factory', 'Emissions', `${Math.round(z.index * 100)}%`, `<p>of the class’s 2026 emissions, each year by 2056</p><div class="fn-stk"><small>2026</small><span>${stack(a)}</span></div><div class="fn-stk"><small>2056</small><span>${stack(z)}</span></div><div class="fn-sk">${SEC.map(([, n, c]) => `<em><i style="background:${c}"></i>${n}</em>`).join('')}</div>`)}${arrow(1)}
         ${link(2, 'co2', 'The air', `${Math.round(z.ppm)} ppm`, `<p>CO₂ in the air, up from ${Math.round(a.ppm)}. About half of each year’s CO₂ stays up there, so the air keeps filling while emissions are anything above zero.</p>`)}${arrow(2)}
         ${link(3, 'therm', 'Warming', `+${z.T.toFixed(2)} °C`, `<p>Warming follows the total ever emitted: it only stops rising when emissions get close to zero. It was +${a.T.toFixed(2)} °C in 2026.</p>`)}${arrow(3)}
@@ -6123,13 +6586,22 @@ window.FIN56 = function (K) {
   const F = () => state.F || {};
   function inputs() { return { ...F(), seed: seed(), members: dealt(), opts: state.opts, emx: state.emx }; }
   const OPT = () => SIM.optsOf(state.opts);
+  const aliensOn = () => !state.opts || state.opts.aliens !== 0;
+  // is this year far enough from the flood emergency? It has happened (emx), or the engine projects when it will
+  function alienClear() {
+    const y = yr();
+    if (state.emx) return y - (+state.emx) >= 3;
+    if (!OPT().emerg) return true;
+    let T = null; try { T = SIM.emergTrigger(SIM.replay(inputs(), 'runB2', 20)); } catch (e) { T = null; }
+    return T == null || T > 20 || T - y >= 3;
+  }
   // the furthest stage this phase has frozen inputs for
   function stageNow() {
     const ph = phase(), w = win();
     if (ph === 'build') return ['init', null];
     if (ph === 'laws' || ph === 'react') return w ? ['revote' + w, null] : ['vote0', null];
     if (ph === 'reacted') return ['adj' + w, null];
-    if (ph === 'run' || ph === 'emerg' || ph === 'emergres' || ph === 'decide') return [(yr() < 10 * w + 5 ? 'runA' : 'runB') + (w + 1), yr()];
+    if (ph === 'run' || ph === 'emerg' || ph === 'emergres' || ph === 'decide' || ph === 'aliens') return [(yr() < 10 * w + 5 ? 'runA' : 'runB') + (w + 1), yr()];
     if (ph === 'mid') return ['runA' + (w + 1), null];
     if (ph === 'midlaws' || ph === 'midtrade' || ph === 'midreact') return ['mid' + (w + 1), null];
     if (ph === 'elect') return ['runB' + w, null];
@@ -6190,6 +6662,8 @@ window.FIN56 = function (K) {
       if (!state.emx && OPT().emerg) { const T = SIM.emergTrigger(classNow()); if (T && T <= yr()) { setPhase('emerg', SECS.emerg, { emx: String(T) }); return; } }
       // a decision between rounds (Nov 25 2026): after its year has run, the years stop for 30 seconds
       if (OPT().decide) { const E = SIM.DECIDE.find(e => e.n === yr() && !F()['EV' + e.id]); if (E) { setPhase('decide', SECS.decide, { ev: E.id }); return; } }
+      // the alien surprise (Nov 30 2026): once a game, between the elections, at least three years from the flood emergency
+      if (!state.alx && aliensOn() && !DEMO_ON && w === 1 && [13, 14, 16, 18].includes(yr()) && alienClear()) { setPhase('aliens', (ALIENS.TOTAL - 2500) / 1000, { alx: String(yr()), alt0: Date.now() }); return; }
       let n = yr() + 1;
       // never step over a stop: the midterm (year 5) and the end of the decade
       if (yr() < 10 * w + 5 && n > 10 * w + 5) n = 10 * w + 5;
@@ -6199,6 +6673,7 @@ window.FIN56 = function (K) {
       else if (n === 10 * w + 5 && OPT().mid) setPhase('mid', SECS.mid, { yr: n, PR: tallyPolls(n + 3), F: { ['AG' + (w + 1)]: agendaFromPolls(w, tallyPolls(n + 3)) } });
       else setPhase('run', state.held ? null : pace(), { yr: n, PR });
     }
+    else if (ph === 'aliens') setPhase('run', state.held ? null : pace(), {});
     else if (ph === 'decide') setPhase('run', state.held ? null : pace(), { ev: '', F: { ['EV' + state.ev]: { ...collect('EV' + state.ev, ['hh', 'biz']), _: '1' } } });
     else if (ph === 'emerg') setPhase('emergres', null, { F: { EG: { ...collect('EG', ['gov']), _: '1' } } });   // '_' so an all-stand-in vote still freezes
     else if (ph === 'elect') {
@@ -6214,7 +6689,7 @@ window.FIN56 = function (K) {
   const go = {
     laws: () => setPhase('react', SECS.react, {}),
     reacted: () => setPhase('run', pace(), { yr: 10 * win() }),
-    elected: keep => keep ? setPhase('react', SECS.react, {}) : setPhase('revote', SECS.revote, {}),
+    elected: () => setPhase('revote', SECS.revote, {}),       // Nov 30 2026: the government always meets after an election
     midlaws: () => { const m = cMemo.C && cMemo.C.logs['mid' + (win() + 1)]; setPhase(m && m.market ? 'midtrade' : 'midreact', null, {}); },
     midtrade: () => setPhase('midreact', null, {}),
     midreact: () => setPhase('run', pace(), {}),
@@ -6243,7 +6718,7 @@ window.FIN56 = function (K) {
       setPhase('build', (+bar.querySelector('[data-mins]').value || 6) * 60, { roster: roster.sort().join(','), win: 0, yr: 0 });
     };
     bar.querySelector('[data-skip]').onclick = () => {
-      if (['build', 'react', 'elect', 'revote', 'mid', 'emerg', 'decide'].includes(phase())) advance();
+      if (['build', 'react', 'elect', 'revote', 'mid', 'emerg', 'decide', 'aliens'].includes(phase())) advance();
       else if (phase() === 'run') { const w = win(), stop = yr() < 10 * w + 5 ? 10 * w + 5 : 10 * (w + 1); if (confirm(`Jump ahead to ${2026 + stop}?`)) backend.mergeDoc('polls', GID, { yr: stop - 1, deadline: Date.now() + 500, paused: 0 }); }
     };
     bar.querySelector('[data-pace]').onchange = e => backend.mergeDoc('polls', GID, { pace: +e.target.value });
@@ -6348,7 +6823,7 @@ window.FIN56 = function (K) {
     const bar = q('[data-hostbar]'), ph = phase(), n = Object.keys(state.players || {}).length;
     const show = (sel, on) => { const el = bar.querySelector(sel); if (el) el.hidden = !on; };
     show('[data-open]', ph === 'idle' || ph === 'final'); show('[data-start]', ph === 'lobby'); show('[data-samplebtn]', ph === 'idle' || ph === 'lobby');
-    show('[data-skip]', ['build', 'react', 'elect', 'revote', 'run', 'mid', 'emerg', 'decide'].includes(ph)); show('[data-pacewrap]', ['run', 'reacted', 'midlaws', 'midtrade', 'midreact'].includes(ph)); show('[data-pause]', ph === 'run');
+    show('[data-skip]', ['build', 'react', 'elect', 'revote', 'run', 'mid', 'emerg', 'decide', 'aliens'].includes(ph)); show('[data-pacewrap]', ['run', 'reacted', 'midlaws', 'midtrade', 'midreact'].includes(ph)); show('[data-pause]', ph === 'run');
     bar.querySelector('[data-pause]').textContent = state.paused ? 'Resume' : 'Pause';
     const ps = bar.querySelector('[data-pace]'); if (state.pace && ps.value !== String(state.pace)) ps.value = String(state.pace);
     show('[data-take]', !clockMine() && ph !== 'idle');
@@ -6395,10 +6870,11 @@ window.FIN56 = function (K) {
     if (ph === 'run') return 'The years are passing. Watch your screen and the big screen.';
     if (ph === 'emerg') return r === 'gov' ? (mine('EG') ? 'Vote cast. You can change it until the session closes.' : 'National emergency: vote on the government’s response.') : 'National emergency: the government is meeting.';
     if (ph === 'emergres') return 'The government has decided.';
+    if (ph === 'aliens') return 'Something is in the sky\u2026';
     if (ph === 'decide') return r === 'gov' ? 'Households and companies are deciding.' : (m && m.locked ? 'Decision made. You can change it until time runs out.' : 'A decision for you: pick one, or pass.');
     if (ph === 'elect') return r === 'gov' ? 'The voters are deciding your fate.' : (m && m.locked ? 'Ballot cast.' : 'Do you approve of the government? Vote now.');
     if (ph === 'elected') return 'The votes are counted.';
-    if (ph === 'revote') return r === 'gov' ? (m && m.locked ? 'Votes cast.' : 'You were voted out. Re-vote, with new options.') : 'The government is re-voting.';
+    if (ph === 'revote') return r === 'gov' ? (m && m.locked ? 'Votes cast.' : 'Update every law, and vote on the new bills.') : 'The government is meeting.';
     if (ph === 'mid') return r === 'gov' ? (mine(govKey()) && mine(govKey()).locked ? 'Votes cast.' : 'Midterm session: reopen the laws on the agenda.') : (r === 'biz' && tradingOpen() ? (m && m.locked ? 'Order placed. You can change it until time runs out.' : 'The permit market is open: place one order.') : (m && m.locked ? 'Change locked in.' : 'Midterm: you may make one change.'));
     if (ph === 'midlaws' || ph === 'midtrade' || ph === 'midreact') return 'The midterm results are in.';
     if (ph === 'final') return 'Thirty years are done.';
@@ -6418,18 +6894,16 @@ window.FIN56 = function (K) {
       <div class="c56-lr"><div class="c56-count"><b>${n}</b><span>${n === 1 ? 'student' : 'students'} joined</span></div><div class="c56-dots">${dots}</div>
         ${HOST ? optsPanel() : ''}
         ${!HOST && ph === 'lobby' ? (joined() ? '<div class="c56-in">You are in.</div>' : '<button class="c56-b go big" data-join>Join the game</button>') : ''}</div></div>`;
-    box.querySelectorAll('[data-opt]').forEach(c => c.onchange = () => { const o = { ...OPT() }; o[c.dataset.opt] = c.checked; backend.mergeDoc('polls', GID, { opts: { mid: o.mid ? 1 : 0, trade: o.trade ? 1 : 0, polls: o.polls ? 1 : 0, emerg: o.emerg ? 1 : 0, decide: o.decide ? 1 : 0 } }); });
+    box.querySelectorAll('[data-opt]').forEach(c => c.onchange = () => { const o = { ...OPT(), aliens: aliensOn() }; o[c.dataset.opt] = c.checked; backend.mergeDoc('polls', GID, { opts: { mid: o.mid ? 1 : 0, trade: o.trade ? 1 : 0, polls: o.polls ? 1 : 0, emerg: o.emerg ? 1 : 0, decide: o.decide ? 1 : 0, aliens: o.aliens ? 1 : 0 } }); });
     const j = box.querySelector('[data-join]');
     if (j) j.onclick = () => { if (!backend) return; backend.mergeDocShard('polls', GID, { players: { [PK]: { t: Date.now() } } }); j.disabled = true; j.textContent = 'Joining…'; };
   }
 
   function optsPanel() {
-    const o = OPT(), row = (k, t, d) => `<label class="c56-opt"><input type="checkbox" data-opt="${k}"${o[k] ? ' checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`;
+    const o = { ...OPT(), aliens: aliensOn() }, row = (k, t, d) => `<label class="c56-opt"><input type="checkbox" data-opt="${k}"${o[k] ? ' checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`;
     return `<div class="c56-opts"><div class="c56-eb">GAME OPTIONS</div>${row('mid', 'Midterm sessions', 'At years 5, 15 and 25: the government reopens three laws, and everyone else makes one change.')}
       ${row('trade', 'Permit trading at the midterm', 'If cap-and-trade is law, companies get free permits and trade them in a one-minute market while the government votes.')}
-      ${row('polls', 'Yearly polls', 'About 10% of households and companies get a quick, optional poll each year; results go to the news.')}
-      ${row('decide', 'Decisions between rounds', 'Four times a game the years stop for 30 seconds: real-world news, and a choice for every household and company that fits it. Choices change the game.')}
-      ${row('emerg', 'National emergency', 'Once a game, after a catastrophic flood (between about 2038 and 2050): a red alarm, a breaking-news broadcast, and an emergency vote by the government.')}</div>`;
+      ${row('polls', 'Yearly polls', 'About 10% of households and companies get a quick, optional poll each year; results go to the news.')}</div>`;
   }
   // ── role card (first time a student sees their role) ──
   function roleIntro(C) {
@@ -6491,7 +6965,10 @@ window.FIN56 = function (K) {
     const extras = phase() === 'revote', midterm = phase() === 'mid', k = govKey(), m = mine(k) || {};
     const sig = gid() + k + (m.locked ? 1 : 0); if (sig === govSig) return; govSig = sig;
     const v = Object.assign({ tax: 0, cap: 0, evRebate: 0, hpRebate: 0, solarCredit: 0, use: 0 }, extras || midterm ? lawsAsVote(C.pol) : {}, SIM.parseVote(m.draft || m.v || ''));
-    const ids = midterm ? SIM.agendaOf(F()['AG' + (win() + 1)]) : ['tax', 'cap', 'evRebate', 'hpRebate', 'solarCredit', 'use', ...(extras ? ['cleanStd', 'fuelStd', 'border', 'methane', 'seaWall', 'nuclear'] : [])];
+    // Nov 30 2026: every session after the first brings new bills; a full session (after each election) also updates every law so far
+    const sess = midterm ? 'MV' + (win() + 1) : extras ? 'V' + win() : 'V0';
+    const ids = SIM.billsFor(sess, F()['AG' + (win() + 1)]), fresh = SIM.NEW_BILLS[sess] || [];
+    const kept = extras && C.logs['elect' + win()] && C.logs['elect' + win()].keep;
     const WHY = {
       tax: 'Raises gasoline about 9¢ a gallon for every $10. Everyone who burns fossil fuels pays, so everyone looks for cheaper ways to cut.',
       cap: 'Sets a falling limit on company emissions. Firms that cut cheaply sell permits to those that can’t. The market sets the price.',
@@ -6505,6 +6982,13 @@ window.FIN56 = function (K) {
       methane: 'Farms pay the carbon price on cattle methane, which is otherwise exempt.',
       seaWall: 'Cuts flood and storm-surge damage by 80%. Costs $120M a year.',
       nuclear: 'Lets power companies build nuclear plants: almost no CO₂, a huge upfront cost.',
+      appStd: 'New gadgets must use 25% less power. Households save on electricity; nothing to pay upfront.',
+      transit: 'Faster buses and safe bike lanes: drivers drive 8% fewer miles and bus riders pay less. $80M a year from the budget.',
+      avTax: 'Self-driving cars pay $300 a year and cut their empty driving from 15% to 4%. Robotaxi makers pay $8M a year.',
+      heatRule: 'Every company gives workers shade, water and rest in heat waves: about $1M a year each, and heat stops hurting crews and output.',
+      dac: 'The government buys removal of about 1% of the class’s 2026 emissions every year. $200M a year.',
+      fusionFund: 'Cuts the cost of a fusion pilot plant by 40% for any power company that wants one. $150M a year.',
+      gasCarBan: 'Households can no longer buy gas or hybrid cars, and automakers sell far fewer of them. Cars already on the road keep running.',
     };
     const card = id => {
       const B = SIM.BILLS[id], cur = v[id];
@@ -6512,12 +6996,13 @@ window.FIN56 = function (K) {
       if (B.kind === 'level') ctl = B.opts.map(o => `<button class="c56-seg${cur === o ? ' on' : ''}" data-b="${id}" data-v="${o}">$${o}</button>`).join('');
       else if (B.kind === 'yn') ctl = [[1, 'Yes'], [0, 'No']].map(([x, l]) => `<button class="c56-seg${(+cur || 0) === x ? ' on' : ''}" data-b="${id}" data-v="${x}">${l}</button>`).join('');
       else ctl = B.labels.map((l, i) => `<button class="c56-seg${(+cur || 0) === i ? ' on' : ''}" data-b="${id}" data-v="${i}">${l}</button>`).join('');
-      return `<div class="c56-bill${B.extra ? ' x' : ''}"><div class="c56-bt"><b>${B.title}</b>${B.extra ? '<em>NEW</em>' : ''}<small>${B.q}</small></div><div class="c56-segs">${ctl}</div><p>${WHY[id]}${id === 'cap' ? ' ' + CAPX.button() : ''}</p></div>`;
+      const isNew = fresh.includes(id);
+      return `<div class="c56-bill${isNew ? ' x' : ''}"><div class="c56-bt"><b>${B.title}</b>${isNew ? '<em>NEW</em>' : ''}<small>${B.q}</small></div><div class="c56-segs">${ctl}</div><p>${WHY[id]}${id === 'cap' ? ' ' + CAPX.button() : ''}</p></div>`;
     };
     const prev = previewLaws(C, v);
     q('[data-screen=gov]').innerHTML = `<div class="c56-gov"><div class="c56-bills">
-        <div class="c56-eb">${midterm ? `YEAR ${C.year} · MIDTERM SESSION` : extras ? `YEAR ${C.year} · YOU WERE VOTED OUT` : 'THE FIRST LAWS'}</div>
-        <h3>${midterm ? 'Three laws are back on the table' : extras ? 'Re-vote, with six new options' : 'Vote on every bill'}</h3>
+        <div class="c56-eb">${midterm ? `YEAR ${C.year} · MIDTERM SESSION` : extras ? `YEAR ${C.year} · ${kept ? 'RE-ELECTED' : 'A NEW GOVERNMENT'}` : 'THE FIRST LAWS'}</div>
+        <h3>${midterm ? `Three laws are back on the table, plus ${fresh.length} new ${fresh.length === 1 ? 'bill' : 'bills'}` : extras ? `Update every law, and ${fresh.length} new bills` : 'Vote on every bill'}</h3>
         <p class="c56-gsub">Your votes are secret until the reveal. The carbon tax is set by the middle vote of the ${C.gov.length} members; every other bill needs a majority.</p>
         ${ids.map(card).join('')}</div>
       <aside class="c56-gside"><div class="c56-gcham" data-gcham></div><div class="c56-eb">WHAT YOUR LAWS WOULD DO</div>${prev}${pollPanel()}
@@ -6542,7 +7027,8 @@ window.FIN56 = function (K) {
     if (sig === gchamSig) return; gchamSig = sig;
     el.innerHTML = CHAMBER.mini('cg', C.gov, { lit, you, note: 'How anyone voted stays secret.' }) + `<small>${lit.length} of ${C.gov.length} members have voted. The chamber reveals every vote together.</small>`;
   }
-  const lawsAsVote = p => ({ tax: p.tax, cap: p.cap ? 1 : 0, evRebate: p.evRebate ? 1 : 0, hpRebate: p.hpRebate ? 1 : 0, solarCredit: p.solarCredit ? 1 : 0, use: ['dividend', 'subsidies', 'debt'].indexOf(p.use), cleanStd: p.cleanStd ? 1 : 0, fuelStd: p.fuelStd ? 1 : 0, border: p.border ? 1 : 0, methane: p.methane ? 1 : 0, seaWall: p.seaWall ? 1 : 0, nuclear: p.nuclear ? 1 : 0 });
+  const lawsAsVote = p => ({ tax: p.tax, cap: p.cap ? 1 : 0, evRebate: p.evRebate ? 1 : 0, hpRebate: p.hpRebate ? 1 : 0, solarCredit: p.solarCredit ? 1 : 0, use: ['dividend', 'subsidies', 'debt'].indexOf(p.use), cleanStd: p.cleanStd ? 1 : 0, fuelStd: p.fuelStd ? 1 : 0, border: p.border ? 1 : 0, methane: p.methane ? 1 : 0, seaWall: p.seaWall ? 1 : 0, nuclear: p.nuclear ? 1 : 0,
+    appStd: p.appStd ? 1 : 0, transit: p.transit ? 1 : 0, avTax: p.avTax ? 1 : 0, heatRule: p.heatRule ? 1 : 0, dac: p.dac ? 1 : 0, fusionFund: p.fusionFund ? 1 : 0, gasCarBan: p.gasCarBan ? 1 : 0 });
   // a rough preview: a typical household's yearly bills and the government's carbon money under these laws
   function previewLaws(C, v) {
     const pol = { ...SIM.emptyPolicy(), tax: v.tax || 0 }, base = { ...SIM.emptyPolicy() };
@@ -6760,11 +7246,11 @@ window.FIN56 = function (K) {
 
   // ── the projector during the midterm: the government, the households and the companies, side by side ──
   const CHG = { loc: { sub: 'moved to the suburbs', city: 'moved to the city', flood: 'moved to the riverside' }, heat: { gas: 'went back to a gas furnace', hp: 'installed a heat pump' }, ins: { basic: 'skipped insulation', up: 'insulated the house' },
-    sol: { none: 'took the solar off', pv: 'added rooftop solar', pvb: 'added solar and a battery' }, car: { none: 'sold the car', sedan: 'bought a gas sedan', suv: 'bought an SUV', hyb: 'bought a hybrid', ev: 'bought an electric car' },
+    sol: { none: 'took the solar off', pv: 'added rooftop solar', pvb: 'added solar and a battery' }, car: { none: 'sold the car', sedan: 'bought a gas sedan', suv: 'bought an SUV', hyb: 'bought a hybrid', ev: 'bought an electric car', ev2: 'bought a next-gen electric car', av: 'bought a self-driving car' },
     diet: { meat: 'eats more meat', mixed: 'eats some meat', veg: 'went vegetarian', vegan: 'went vegan' }, th: { 68: 'turned the heat down', 72: 'set the heat to 72°F', 76: 'turned the heat up' }, fly: { 0: 'stopped flying', 1: 'flies once a year', 3: 'flies more' } };
   function midBody(C, w) {
     const d = w + 1, ins = state.in || {}, mem = members();
-    const ag = SIM.agendaOf(F()['AG' + d]), nv = mem.filter(m => m.role === 'gov' && ins['MV' + d] && ins['MV' + d][m.pk]).length, ng = mem.filter(m => m.role === 'gov').length;
+    const ag = SIM.billsFor('MV' + d, F()['AG' + d]), nv = mem.filter(m => m.role === 'gov' && ins['MV' + d] && ins['MV' + d][m.pk]).length, ng = mem.filter(m => m.role === 'gov').length;
     const lawNow = id => { const p = C.pol; return id === 'tax' ? `now $${p.tax}/t` : id === 'use' ? `now: ${p.use}` : p[id] ? 'now in force' : 'not law now'; };
     const gov = `<section><h4>${RUN.glyph('capitol', 15)} Government<span>${nv} of ${ng} voted</span></h4><ul class="r-agenda">${ag.map(id => `<li><b>${SIM.BILLS[id].title}</b><small>${lawNow(id)}</small></li>`).join('')}</ul><div class="r-sealed">Votes stay secret until the reveal.</div></section>`;
     const feed = [];
@@ -6790,11 +7276,13 @@ window.FIN56 = function (K) {
     screen('run');
     if (!C) return;
     if (!['emerg', 'emergres'].includes(phase()) && EMERG.isOpen()) EMERG.close();
+    if (phase() !== 'aliens' && ALIENS.isOpen()) ALIENS.close();
     RUN.setClass(C);
     const ph = phase(), w = win();
-    RUN.setStep(ph === 'lobby' || ph === 'idle' ? 'deal' : ph === 'build' ? 'deal' : ph === 'laws' && w === 0 ? 'laws' : ['run', 'reacted', 'react', 'mid', 'midlaws', 'midtrade', 'midreact', 'emerg', 'emergres'].includes(ph) ? ['y1', 'y2', 'y3'][w] : ph === 'elect' || ph === 'elected' || ph === 'revote' || ph === 'laws' ? ['laws', 'e1', 'e2'][w] : 'end');
+    RUN.setStep(ph === 'lobby' || ph === 'idle' ? 'deal' : ph === 'build' ? 'deal' : ph === 'laws' && w === 0 ? 'laws' : ['run', 'reacted', 'react', 'mid', 'midlaws', 'midtrade', 'midreact', 'emerg', 'emergres', 'aliens'].includes(ph) ? ['y1', 'y2', 'y3'][w] : ph === 'elect' || ph === 'elected' || ph === 'revote' || ph === 'laws' ? ['laws', 'e1', 'e2'][w] : 'end');
     RUN.setPhase(ph === 'run' ? (state.paused ? 'Paused' : state.held ? 'Waiting…' : 'Years passing…') : ph === 'final' ? 'Thirty years later' : '');
     RUN.setYou(youPanel(C));
+    if (ph === 'aliens') { if (RUN.isOpen()) RUN.show.close(); if (!ALIENS.isOpen()) ALIENS.play(root, +state.alt0 || Date.now()); return; }
     const sig = ph + w + (ph === 'run' ? '' : JSON.stringify(F()).length) + (HOST ? 'h' : 's');
     if (sig === ovSig && !['build', 'react', 'elect', 'revote', 'mid', 'emerg', 'decide'].includes(ph)) return;
     const first = sig !== ovSig; ovSig = sig;
@@ -6803,7 +7291,7 @@ window.FIN56 = function (K) {
     if (ph === 'react') return progress(C, first);
     if (ph === 'reacted') { if (first) RUN.show.react(C.logs['adj' + w], w ? 'keep' : 'first', HOST ? { onGo: go.reacted, goLabel: 'Run the next ten years ▶' } : {}); return; }
     if (ph === 'elect' || ph === 'revote') return progress(C, first);
-    if (ph === 'elected') { if (first) { const e = C.logs['elect' + w]; RUN.news(`Election: ${Math.round(e.pct * 100)}% approve. ${e.keep ? 'The government stays.' : 'The government is voted out.'}`, C.year); RUN.show.election(e, HOST ? { onGo: () => go.elected(e.keep), goLabel: e.keep ? 'The laws stay: react ▸' : 'The new government votes ▸' } : {}); } return; }
+    if (ph === 'elected') { if (first) { const e = C.logs['elect' + w]; RUN.news(`Election: ${Math.round(e.pct * 100)}% approve. ${e.keep ? 'The government stays.' : 'The government is voted out.'}`, C.year); RUN.show.election(e, HOST ? { onGo: () => go.elected(e.keep), goLabel: e.keep ? 'The re-elected government meets ▸' : 'The new government meets ▸' } : {}); } return; }
     if (ph === 'final') { if (first) { RUN.news(`2056: the class finishes at +${C.hist[29].T.toFixed(2)} °C`, 2056); RUN.show.final(Object.assign(HOST ? { onGo: () => backend.setDoc('polls', GID, { phase: 'idle' }), goLabel: 'Close the game' } : { note: 'Thanks for playing.' }, { I: inputs(), you: HOST ? null : PK })); } return; }
     if (ph === 'mid') return progress(C, first);
     if (ph === 'decide') return progress(C, first);
@@ -6868,7 +7356,7 @@ window.FIN56 = function (K) {
       o.body = decideBoard(E); o.bodySig = 'd' + E.id; }
     else if (ph === 'mid') o = { id: 'm' + w + gid(), eb: `YEAR ${C.year} · MIDTERM`, title: 'The midterm session', sub: `The government reopens three laws: ${SIM.agendaOf(F()['AG' + (w + 1)]).map(id => SIM.BILLS[id].title.replace(/^[A-Z][a-z]/, m => m.toLowerCase())).join(', ')}. Households and companies may make one change each.`,
       rows: [['capitol', 'Government votes', has('MV' + (w + 1), ['gov']), cnt('gov')], ['home', 'Households', has('MA' + (w + 1), ['hh']), cnt('hh')], ['factory', SIM.tradingNow(C) ? 'Company orders' : 'Companies', has((SIM.tradingNow(C) ? 'MT' : 'MA') + (w + 1), ['biz']), cnt('biz')]] };
-    else o = { id: 'v' + w + gid(), eb: `YEAR ${C.year} · A NEW VOTE`, title: 'The new government votes', sub: 'The old government lost the election. Its replacements, chosen from the voters, vote on every law again, with six more bills on the table.', rows: [['capitol', 'Government votes', has('V' + w, ['gov']), cnt('gov')]] };
+    else o = { id: 'v' + w + gid(), eb: `YEAR ${C.year} · A NEW VOTE`, title: C.logs['elect' + w] && C.logs['elect' + w].keep ? 'The re-elected government meets' : 'The new government votes', sub: C.logs['elect' + w] && C.logs['elect' + w].keep ? 'The voters kept the government. It updates every law, with new bills on the table.' : 'The old government lost the election. Its replacements, chosen from the voters, vote on every law again, with new bills on the table.', rows: [['capitol', 'Government votes', has('V' + w, ['gov']), cnt('gov')]] };
     if (ph === 'mid' && HOST) { const mb = midBody(C, w); o.body = mb.html; o.bodySig = mb.sig; }
     else if ((ph === 'build' || ph === 'revote') && C.gov.length) { const lit = govLit(C); o.body = `<div class="r-pcham">${CHAMBER.mini('cm', C.gov, { lit, eyebrow: ph === 'build' ? 'THE FIRST LAWS · MEMBERS WHO HAVE VOTED' : 'THE RE-VOTE · MEMBERS WHO HAVE VOTED' })}</div>`; o.bodySig = gid() + ph + w + ':' + lit.join(','); }
     const left = state.deadline ? state.deadline - Date.now() : null;
@@ -6927,7 +7415,7 @@ window.FIN56 = function (K) {
         <div class="sw-in">${sealSvg(C.year)}<span class="sw-kick">YEAR ${C.year} · THE NEW GOVERNMENT</span><h2>You have been elected</h2>
           <p class="sw-lead">The class voted the government out: only <b>${pct}%</b> approved. You are one of <b>${n}</b> new ${n === 1 ? 'member' : 'members'}, chosen from the voters.</p>
           <div class="sw-name"><b>${esc(x.newName)}</b><span>until today, ${esc(x.name)}${x.kind === 'biz' ? ' (' + esc(RUN.SECN[x.sec] || 'company') + ')' : ''}</span></div>
-          <div class="sw-rows"><div><small>Your first job</small>Every law is open again, with six new bills on the table. The carbon tax is set by the middle vote; every other bill needs a majority.</div>
+          <div class="sw-rows"><div><small>Your first job</small>Every law is open again, with new bills on the table. The carbon tax is set by the middle vote; every other bill needs a majority.</div>
             <div><small>Your old ${from}</small>${esc(x.oldName)} of the outgoing government takes it over and makes its choices from now on.</div></div>
           <button class="c56-b go big sw-go" data-ok>Take my seat ▸</button></div></div>`;
     } else {
@@ -6974,6 +7462,8 @@ window.FIN56 = function (K) {
     arriveYears(C);
     if (C) announcePolls();
     paintPoll();
+    // the game console easter egg: a household that owns one may play between rounds, whenever it has nothing to decide
+    if (!HOST && me()) { const a = C && myAgent(C); ARCADE.allow(!!(a && a.kind === 'hh' && String(a.gear || '').includes('g') && ['run', 'laws', 'reacted', 'elected', 'revote', 'midlaws', 'midtrade', 'midreact', 'emergres'].includes(ph)), root); }
     if (HOST || !me()) return paintRun(C);
     if (swapCard(C)) return;
     const r = role();
@@ -7088,16 +7578,16 @@ window.FIN56 = function (K) {
       [3000, () => go.reacted(), 'The years begin. The valley changes with the class’s emissions.'],
       ...years(4, 'A year passes.'),
       [2600, () => { DEMO_POLL = true; render(); }, want === 'gov' || want === 'host' ? 'Each year about 10% of students get a short, optional poll.' : 'A quick poll pops up in the corner. It’s optional.'],
-      [2400, () => advance(), 'Year 5: the midterm. Three laws reopen; households make one change; companies trade permits.'],
+      [2400, () => stepUntil(ph => ph === 'mid'), 'Year 5: the midterm. Three laws reopen; households make one change; companies trade permits.'],
       [2600, () => { draft('M'); botsVote('MV1', { ...lawsAsVote(C().pol), evRebate: 1 }); botsHouseholds('MA1', { car: 'ev' }); if (SIM.tradingNow(C())) botsMarket(); }, want === 'host' ? 'The projector shows all three at once: the vote count, household changes, and the permit market.' : 'Your midterm move.'],
       [2600, () => { lock('M'); advance(); }, 'The midterm laws.'],
       [6500, () => go.midlaws(), 'The permit market clears at one price.'],
       [3800, () => { if (phase() === 'midtrade') go.midtrade(); }, 'Who changed what at the midterm.'],
       [2600, () => go.midreact(), 'The years continue.'],
       ...years(5, 'A year passes.'),
-      [2400, () => { draft('B'); botsBallots('B1', 2); }, 'Year 10: the election. Households and companies vote on the government.'],
+      [2400, () => { stepUntil(ph => ph === 'elect'); draft('B'); botsBallots('B1', 2); }, 'Year 10: the election. Households and companies vote on the government.'],
       [2600, () => { lock('B'); advance(); }, 'The ballots are counted.'],
-      [5200, () => { go.elected(C().logs.elect1.keep); draft('A'); }, 'Re-elected: the laws stay. Everyone can change their plans for the next ten years.'],
+      [5200, () => { go.elected(); advance(); go.laws(); draft('A'); }, 'Re-elected: the government updates its laws and takes up six new bills. Then everyone can change their plans, with newer cars and gadgets on sale.'],
       [2600, () => { lock('A'); advance(); go.reacted(); }, 'The second decade runs.'],
       [6400, () => stepUntil(ph => ph === 'emerg' || ph === 'elect' || ph === 'final'), 'Then a catastrophic flood. The game stops, the screen flashes red, and a national emergency breaks into the news. A climate scientist explains how much worse warming made it.'],
       [5200, () => { if (phase() === 'emerg') botsEmerg(); }, want === 'gov' ? 'The government meets in an emergency session. You have four options, each with its own cost and emergency tax.' : want === 'host' ? 'The government votes in an emergency session.' : 'The government votes. Your own home or company is shown in 3D, with what each option would cost you.'],
