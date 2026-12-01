@@ -1679,7 +1679,7 @@ const SIM = (function () {
     if (h.sol !== prev.sol && h.sol !== 'none') { const s = (h.sol === 'pv' ? 18000 : 30000) * costF(h.sol, year), p = prev.sol === 'pv' ? 18000 * costF('pv', year) : 0; c += s - p; if (pol.solarCredit) rebate += (s - p) * .3; }
     if (h.car !== prev.car) { c += carPrice(h.car, year) - (prev.car !== 'none' ? 9000 : 0); if (isEV(h.car) && pol.evRebate) rebate += 7500; }
     if (h.loc !== prev.loc) c += 15000;
-    return { cost: Math.max(0, c - rebate), gross: c, rebate };
+    return { cost: Math.max(0, c - rebate), gross: c, rebate, booked: Math.min(rebate, Math.max(0, c)) };     // booked: what the government actually pays out
   }
 
   // ───────────────────────── business model ─────────────────────────
@@ -1696,6 +1696,9 @@ const SIM = (function () {
   const MEAT_PRODS = { beef: 1, dairy: 1, cult: 1 };          // cultivated meat sells to the meat eaters
   const EV_PRODS = { ev: 1, ebus: 1, robo: 1 };
 
+  // the load a company actually draws, after its efficiency upgrades (Dec 1 2026 review: the market, dispatch and
+  // emissions all use this adjusted load, not the unadjusted one)
+  function bizLoad(b, M) { const X = b.x || {}; return bizGwh(b, M) * (X.eff ? XEFF[b.sec] || .9 : 1) * (b.sec === 'data' && X.maint ? .92 : 1); }
   function bizGwh(b, M) {
     if (b.sec === 'power') return 0;
     let g = SECT[b.sec].gwh;
@@ -1710,7 +1713,7 @@ const SIM = (function () {
     const S = SECT[b.sec], p = S.prods[b.prod];
     let rev = p[1], cost = p[2], proc = p[3], gen = 0;
     const X = b.x || {};      // extras chosen at the decisions between rounds
-    const gwh = bizGwh(b, M) * (X.eff ? XEFF[b.sec] || .9 : 1) * (b.sec === 'data' && X.maint ? .92 : 1);
+    const gwh = bizLoad(b, M);
     const cprice = W.tax + (W.pol.cap ? W.permit : 0);                  // $ per tonne seen by covered firms
     if (b.sec === 'power') {
       gen = M.genShare;                                                 // GWh this company generates
@@ -1938,9 +1941,11 @@ const SIM = (function () {
     const dataGrowth = Math.pow(1.05, W.year - Y0);
     // electricity demand: homes (scaled up) + businesses on the grid
     let hhGwh = 0;
-    for (const h of hhs) hhGwh += hhYear(h, W).gridKwh * HHSCALE / 1e6;
+    // community solar (Dec 1 2026 review): half a subscriber's electricity comes from the shared solar farm, so it is taken
+    // off the demand the class's power companies must generate (the farm's output is modeled, not just reallocated)
+    for (const h of hhs) hhGwh += hhYear(h, W).gridKwh * HHSCALE / 1e6 * ((h.x || {}).csolar ? .5 : 1);
     let bizGrid = 0;
-    for (const b of open) if (b.sec !== 'power') { const g = bizGwh(b, { dataGrowth }); bizGrid += b.energy === 'grid' ? g : b.energy === 'solar' ? g * .6 : 0; }
+    for (const b of open) if (b.sec !== 'power') { const g = bizLoad(b, { dataGrowth }); bizGrid += b.energy === 'grid' ? g : b.energy === 'solar' ? g * .6 : 0; }
     const pw = open.filter(b => b.sec === 'power');
     const demand = hhGwh + bizGrid;
     return { meatIdx, evDemand, evSupply, dataGrowth, demand, genShare: pw.length ? demand * .6 / pw.length : 0 };
@@ -1953,15 +1958,16 @@ const SIM = (function () {
     return s + M.demand * .4 * 0;      // kt; the 40% clean share adds nothing
   }
   // cap-and-trade: find the permit price that keeps covered emissions under the cap
+  const capFor = (C, year) => C.pol.capStart * Math.pow(.97, year - C.pol.capYear);
   function clearPermits(C, year) {
     if (!C.pol.cap) return 0;
-    const cap = C.pol.capStart * Math.pow(.97, year - C.pol.capYear);
+    const cap = capFor(C, year);
     const covered = p => { const W = worldFor(C, year, p), M = market(C, W); return C.biz.filter(b => b.open).reduce((a, b) => a + bizYear(b, W, M).covered, 0); };
     if (covered(0) <= cap) return 0;
     let lo = 0, hi = 150;
     if (covered(hi) > cap) return 150;                       // price ceiling: extra permits sold at $150
     for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (covered(m) > cap) lo = m; else hi = m; }
-    return Math.round(hi);
+    return Math.ceil(hi);                                    // round up, so emissions stay under the cap
   }
   const EVT = {
     heat: { name: 'Heat wave', p: T => .22 + .55 * (T - 1.3) },
@@ -2003,6 +2009,7 @@ const SIM = (function () {
       rows.hh.push(h.last);
     }
     // businesses
+    let coveredKt = 0;
     let bizScope1 = 0, permitRev = 0, workers = 0, jobsLost = 0, output = 0, profit = 0;
     const powerKt = { coal: 0, gas: 0, clean: 0 };
     for (const b of C.biz) {
@@ -2014,13 +2021,13 @@ const SIM = (function () {
       b.cash += y.profit;
       b.last = { ...y, accident };
       (b.trk ||= []).push([year, Math.round(y.kt.total), +y.profit.toFixed(1), +(y.taxCost + y.permitCost).toFixed(1), +b.cash.toFixed(1)]);
-      bizScope1 += y.kt.scope1;
+      bizScope1 += y.kt.scope1; coveredKt += y.covered || 0;
       rev += y.taxCost; permitRev += y.permitCost;
       workers += b.workers; output += y.rev; profit += y.profit;
       if (b.sec === 'power') { if (b.prod === 'coal') powerKt.coal += y.gen; else if (b.prod === 'gas') powerKt.gas += y.gen; else powerKt.clean += y.gen; }
       // Nov 25 2026: closing needs debt past the line AND a loss this year (a profitable company gets refinanced); a company that
       // made a big investment in the last five years has a deeper line (lenders carry new plants)
-      if (b.cash < (C.year - (b.invYear ?? -99) < 5 ? -1 : -.5) * b.cap && y.profit < 0) { b.open = false; C.news.push({ year, kind: 'close', text: `${b.name} closes its doors; ${b.workers} workers lose their jobs` }); }
+      if (b.cash < (C.year - (b.invYear ?? -99) < 5 ? -1 : -.5) * b.cap && y.profit < 0) { b.open = false; b.closedYear = year; C.news.push({ year, kind: 'close', text: `${b.name} closes its doors; ${b.workers} workers lose their jobs` }); }
       if (accident) C.news.push({ year, kind: 'acc', text: `Accident at ${b.name}${b.safe === 'cut' ? ' (safety corners had been cut)' : ''}` });
       rows.biz.push(b.last);
     }
@@ -2028,8 +2035,10 @@ const SIM = (function () {
     // and the climate damage of this year's CO2 (EPA social cost of carbon, 2% rate, 2020 dollars)
     const scc = sccAt(year);
     let deaths = 0, sccM = 0;
-    for (const b of C.biz) if (b.open && b.last) {
-      b.last.deaths = b.sec === 'power' ? b.last.gen / 1000 * DPT[b.prod] : 0;
+    // a company that closes this year still emitted and still caused harm this year (Dec 1 2026 review): count it first
+    const ranNow = b => b.last && (b.open || b.closedYear === year);
+    for (const b of C.biz) if (ranNow(b)) {
+      b.last.deaths = b.sec === 'power' ? b.last.gen / 1000 * DPT[b.prod] * ((b.x || {}).eff ? .95 : 1) : 0;     // upgraded turbines burn 5% less fuel
       b.last.sccM = b.last.kt.scope1 * scc / 1000;                     // kt × $/t → $M
       deaths += b.last.deaths; sccM += b.last.sccM;
       if (b.trk) b.trk[b.trk.length - 1].push(+b.last.deaths.toFixed(2), +b.last.sccM.toFixed(1));
@@ -2059,7 +2068,10 @@ const SIM = (function () {
     const evShare = C.hh.filter(h => isEV(h.car)).length / Math.max(1, C.hh.filter(h => h.car !== 'none').length);
     const burdenBy = [0, 1, 2].map(t => { const xs = C.hh.filter(h => h.tier === t); return xs.reduce((a, h) => a + h.last.burden, 0) / Math.max(1, xs.length); });
     const sectorKt = { farm: 0, hh: hhScope1, power: 0, industry: 0, data: 0 };
-    for (const b of C.biz) if (b.open && b.last) { const k = b.sec === 'farm' ? 'farm' : b.sec === 'power' ? 'power' : b.sec === 'data' ? 'data' : 'industry'; sectorKt[k] += b.last.kt.scope1; }
+    for (const b of C.biz) if (ranNow(b)) { const k = b.sec === 'farm' ? 'farm' : b.sec === 'power' ? 'power' : b.sec === 'data' ? 'data' : 'industry'; sectorKt[k] += b.last.kt.scope1; }
+    // the price ceiling (Dec 1 2026 review): at $150 the government sells extra permits above the cap; count and report them
+    const capKt = C.pol.cap ? capFor(C, year) : null, extraPermitsKt = C.pol.cap && permit >= 150 ? Math.max(0, coveredKt - capKt) : 0;
+    if (extraPermitsKt > .5) C.news.push({ year, kind: 'cap', text: `Permits hit the $150 ceiling: the government sells ${Math.round(extraPermitsKt).toLocaleString('en-US')} kt of extra permits above the cap` });
     const rec = {
       year, T, ppm, sea, worldGt, classKt, index: classKt / C.ref, grid, cleanElec, evShare,
       coalShare: .6 * powerKt.coal / genT, gasShare: .6 * powerKt.gas / genT, renShare: .6 * powerKt.clean / genT,
@@ -2067,7 +2079,7 @@ const SIM = (function () {
       meat: M.meatIdx, ccs: C.biz.filter(b => b.open && b.ccs === 'yes' && b.sec !== 'farm').length / Math.max(1, C.biz.filter(b => b.sec === 'power' || b.sec === 'steel').length),
       events: ev, tax: W.tax, permit, elecPrice: W.elec, output, profit, workers, jobsLost, burdenBy,
       govIn: income, govOut: dividend + subsidies + spend + seaWallCost, dividend, balance, debt: C.debt, sectorKt,
-      approval: C.lastApproval ?? null, pol: { ...C.pol }, deaths, sccM, scc
+      approval: C.lastApproval ?? null, pol: { ...C.pol }, deaths, sccM, scc, capKt, coveredKt, extraPermitsKt
     };
     C.hist.push(rec);
     for (const e of ev) C.news.push({ year, kind: 'event', ev: e, text: EVT[e].name + (e === 'flood' ? ' hits the riverside homes' : e === 'surge' ? ' batters the coast' : e === 'heat' ? ' bakes the valley' : ' fills the sky') });
@@ -2308,9 +2320,8 @@ const SIM = (function () {
       const up = hhUpfront({ ...h, [o.k]: o.v }, h, pol, C.year);
       h[o.k] = o.v; done.add(o.k);
       pay(h, up.cost);
-      if (o.k === 'car') { h.carAge = 0; if (isEV(o.v) && pol.evRebate) C.pendingRebates = (C.pendingRebates || 0) + 7500 * HHSCALE / 1e6; }
-      if (o.k === 'heat' && pol.hpRebate) C.pendingRebates = (C.pendingRebates || 0) + 8000 * HHSCALE / 1e6;
-      if (o.k === 'sol' && pol.solarCredit) C.pendingRebates = (C.pendingRebates || 0) + 5400 * HHSCALE / 1e6;
+      if (o.k === 'car') h.carAge = 0;
+      if (up.booked) C.pendingRebates = (C.pendingRebates || 0) + up.booked * HHSCALE / 1e6;     // the same amounts in both ledgers
       changes.push([o.k, prev[o.k], o.v]);
     }
     // diet and thermostat: free changes, driven by concern and prices
@@ -2405,9 +2416,7 @@ const SIM = (function () {
     const up = hhUpfront({ ...h, ...ch }, h, C.pol, C.year);
     for (const k of CHOICE_KEYS_HH) if (ch[k] !== h[k]) out.push([k, prev[k], ch[k]]);
     if (ch.car !== h.car) h.carAge = 0;
-    if (isEV(ch.car) && ch.car !== h.car && C.pol.evRebate) C.pendingRebates = (C.pendingRebates || 0) + 7500 * HHSCALE / 1e6;
-    if (ch.heat !== 'gas' && ch.heat !== h.heat && C.pol.hpRebate) C.pendingRebates = (C.pendingRebates || 0) + 8000 * HHSCALE / 1e6;
-    if (ch.sol !== 'none' && h.sol === 'none' && C.pol.solarCredit) C.pendingRebates = (C.pendingRebates || 0) + 5400 * HHSCALE / 1e6;
+    if (up.booked) C.pendingRebates = (C.pendingRebates || 0) + up.booked * HHSCALE / 1e6;     // the same amounts in both ledgers
     Object.assign(h, ch);
     pay(h, up.cost);
     return start ? [] : out.filter(([k]) => k !== 'loc');
@@ -2620,7 +2629,7 @@ const SIM = (function () {
     none: { title: 'No government aid', short: 'No aid', q: 'Insurance pays what it covers. Families and companies pay the rest of their damage themselves. No new taxes, no new debt.' },
     relief: { title: 'Rebuild as before', short: 'Rebuild as before', q: 'Pay 90% of every flooded family’s uninsured damage and half of the flooded companies’ losses. Rebuild where the homes stood.' },
     walls: { title: 'Rebuild stronger', short: 'Rebuild stronger', q: 'Pay half of the families’ uninsured damage, and build (or raise) flood walls now: $1 billion, then $120 million a year.' },
-    retreat: { title: 'Managed retreat', short: 'Managed retreat', q: 'Buy out every flooded floodplain home and turn the floodplain into parkland; those families move to higher ground for good. Other flooded families get half their damage.' },
+    retreat: { title: 'Managed retreat', short: 'Managed retreat', q: 'Buy every flooded floodplain home at its pre-flood value and pay those families’ uninsured damage and moving costs; they move to higher ground for good and the floodplain becomes parkland. Other flooded families get half their damage.' },
   };
   const EM_IDS = ['none', 'relief', 'walls', 'retreat'];
   function emergTrigger(C) {
@@ -2643,8 +2652,11 @@ const SIM = (function () {
     if (a.kind === 'hh') {
       const x = E.hh[a.id], loss = x ? x[0] : 0, ins = x ? Math.round(x[0] * x[1]) : 0, u = loss - ins;
       const aid = !x || !help ? 0 : pick === 'relief' ? .9 * u : pick === 'walls' ? .5 * u : x[2] ? u + EM_MOVE : .5 * u;
-      const tax = help ? E.tax[pick].hh : 0, net = -loss + ins + Math.round(aid) - tax;
-      return { kind: 'hh', hit: !!x, fp: !!(x && x[2]), loss, ins, aid: Math.round(aid), tax, net, before: cash, after: cash + net, borrow: Math.max(0, -(Math.max(0, cash) + net)), moved: !!(x && x[2] && pick === 'retreat') };
+      // a buyout (Dec 1 2026 review): the government buys the home at its pre-flood value and the family spends that on a new
+      // home on higher ground, so the sale shows in both ledgers and the family's savings change only by the aid
+      const moved = !!(x && x[2] && pick === 'retreat'), sale = moved ? EM_BUYOUT : 0;
+      const tax = help ? E.tax[pick].hh : 0, net = -loss + ins + Math.round(aid) + sale - sale - tax;
+      return { kind: 'hh', hit: !!x, fp: !!(x && x[2]), loss, ins, aid: Math.round(aid), sale, tax, net, before: cash, after: cash + net, borrow: Math.max(0, -(Math.max(0, cash) + net)), moved };
     }
     const x = E.hitBiz.find(z => z[0] === a.id), loss = x ? x[1] : 0, aid = x && pick === 'relief' ? loss * .5 : 0;
     const tax = help && a.open ? E.tax[pick].biz : 0, net = -loss + aid - tax;
@@ -2671,7 +2683,7 @@ const SIM = (function () {
     // the cost of each option to the government ($M), and the emergency tax it brings
     const sumU = f => hit.reduce((a, id) => a + f(id), 0) * S;
     E.cost = { none: 0, relief: sumU(id => .9 * unins(id)) + bizSum * .5, walls: sumU(id => .5 * unins(id)) + 1000,
-      retreat: sumU(id => hh[id][2] ? EM_BUYOUT + EM_MOVE : .5 * unins(id)) };
+      retreat: sumU(id => hh[id][2] ? EM_BUYOUT + unins(id) + EM_MOVE : .5 * unins(id)) };     // = what the families receive
     const nBiz = Math.max(1, C.biz.filter(b => b.open).length);
     E.tax = Object.fromEntries(EM_IDS.map(k => [k, { hh: Math.round(E.cost[k] * EM_LEVY * EM_LEVY_HH * 1e6 / (C.hh.length * HHSCALE) / 10) * 10, biz: Math.round(E.cost[k] * EM_LEVY * (1 - EM_LEVY_HH) / nBiz * 10) / 10 }]));
     if (given == null) return E;
@@ -2733,7 +2745,7 @@ const SIM = (function () {
 
   // IPCC AR6 reference pathways (approximate global warming vs 1850–1900 and CO2 ppm), for the final comparison
   const SSP = [
-    { id: 'SSP1-2.6', name: 'Very low emissions', T: [[2026, 1.33], [2040, 1.6], [2056, 1.72]], ppm: [[2026, 428], [2040, 445], [2056, 445]] },
+    { id: 'SSP1-2.6', name: 'Low emissions', T: [[2026, 1.33], [2040, 1.6], [2056, 1.72]], ppm: [[2026, 428], [2040, 445], [2056, 445]] },
     { id: 'SSP2-4.5', name: 'Middle of the road', T: [[2026, 1.33], [2040, 1.68], [2056, 2.0]], ppm: [[2026, 428], [2040, 465], [2056, 500]] },
     { id: 'SSP3-7.0', name: 'High emissions', T: [[2026, 1.33], [2040, 1.72], [2056, 2.15]], ppm: [[2026, 428], [2040, 475], [2056, 535]] },
     { id: 'SSP5-8.5', name: 'Very high emissions', T: [[2026, 1.33], [2040, 1.8], [2056, 2.4]], ppm: [[2026, 428], [2040, 485], [2056, 565]] },
@@ -4952,8 +4964,8 @@ const SFX = (function () {
     const cp = rec.tax + (rec.permit || 0);
     el.innerHTML = `<div class="r-yl"><small>THIS YEAR IN THE VALLEY · ${rec.year}</small><ul>${evs}</ul></div>
       <div class="r-ym"><div><small>A typical home’s bills</small><b>$${Math.round(bill / 10) * 10 >= 1000 ? (Math.round(bill / 100) / 10).toFixed(1) + 'k' : Math.round(bill)}</b><span>a year, energy and food</span></div>
-        <div><small>Carbon price</small><b>$${Math.round(cp)}</b><span>${rec.permit ? `tax $${Math.round(rec.tax)} + permit $${Math.round(rec.permit)}` : 'a tonne of CO₂'}</span></div>
-        <div><small>Air pollution</small><b class="r-ybad">${(rec.deaths || 0).toFixed(rec.deaths < 10 ? 1 : 0)}</b><span>early deaths this year from the valley’s power plants</span></div>
+        <div><small>Carbon price</small><b>$${Math.round(cp)}</b><span>${rec.permit ? `tax $${Math.round(rec.tax)} + permit $${Math.round(rec.permit)}${rec.extraPermitsKt > .5 ? ` · at the ceiling: ${Math.round(rec.extraPermitsKt)} kt of extra permits sold above the cap` : ''}` : 'a tonne of CO₂'}</span></div>
+        <div><small>Air pollution</small><b class="r-ybad">${(rec.deaths || 0).toFixed(rec.deaths < 10 ? 1 : 0)}</b><span>early deaths this year linked to the valley’s power plants (pollution and accidents)</span></div>
         <div><small>Climate damage</small><b class="r-ybad">${fmt$(rec.sccM || 0)}</b><span>caused by this year’s CO₂ ($${Math.round(rec.scc || 190)}/t, EPA)</span></div></div>
       <div class="r-yt"><b>${nev}</b><span>${nev === 1 ? 'disaster' : 'disasters'} since 2026</span><em>+${(rec.T - 1.33).toFixed(2)} °C since the class began</em></div>`;
   }
@@ -5051,8 +5063,8 @@ const SFX = (function () {
     const C = R.C, h = C.hist, yrs = h.map(r => r.year), box = $('#rChart'), lg = $('#rLegend');
     lg.innerHTML = '';
     const ssp = (k) => SIM.SSP.map(s => ({ name: s.id, pts: [2026, 2031, 2036, 2041, 2046, 2051, 2056].map(y => [y, SIM.at(s[k], y)]), ref: 1 }));
-    if (R.tab === 'warm') chart(box, { title: 'Warming since 1850–1900', unit: '°C', yMin: 1.2, yMax: 2.5, dec: 2, refs: ssp('T'), series: [{ name: 'Your class', color: '#b8432f', pts: h.map(r => [r.year, r.T]) }] });
-    else if (R.tab === 'co2') chart(box, { title: 'CO₂ in the air', unit: 'ppm', yMin: 420, yMax: 580, dec: 0, refs: ssp('ppm'), series: [{ name: 'Your class', color: '#b8432f', pts: h.map(r => [r.year, r.ppm]) }] });
+    if (R.tab === 'warm') chart(box, { title: 'Warming since 1850–1900 (gray: IPCC reference scenarios)', unit: '°C', yMin: 1.2, yMax: 2.5, dec: 2, refs: ssp('T'), series: [{ name: 'Your class', color: '#b8432f', pts: h.map(r => [r.year, r.T]) }] });
+    else if (R.tab === 'co2') chart(box, { title: 'CO₂ in the air (gray: IPCC reference scenarios)', unit: 'ppm', yMin: 420, yMax: 580, dec: 0, refs: ssp('ppm'), series: [{ name: 'Your class', color: '#b8432f', pts: h.map(r => [r.year, r.ppm]) }] });
     else if (R.tab === 'emis') {
       const keys = [['farm', 'Farms'], ['hh', 'Households'], ['power', 'Power'], ['industry', 'Steel & autos'], ['data', 'Data centers']];
       legend(lg, keys.map(([k, l]) => [PAL[k], l]));
@@ -5772,7 +5784,7 @@ const EMERG = (function () {
     const each = {};
     for (const id of SIM.EM_IDS) {
       const L = SIM.emergLedger(E, a, id), bits = [];
-      if (L.aid > 0) bits.push(`The government pays you <b>${money(L.aid)}</b>${L.moved ? ' and buys your home: you move to higher ground for good' : ''}.`);
+      if (L.aid > 0) bits.push(`The government pays you <b>${money(L.aid)}</b>${L.moved ? ` and buys your home for ${money(L.sale)}, its pre-flood value, which pays for a new home on higher ground` : ''}.`);
       if (L.tax > 0) bits.push(`Emergency tax: <b>${money(L.tax)}</b>.`);
       if (!L.aid && !L.tax) bits.push(hit ? 'No help from the government, and no new tax.' : 'No new tax.');
       bits.push(L.net === 0 ? `Your ${hh ? 'savings' : 'cash'}: <b>no change</b>` : `Your ${hh ? 'savings' : 'cash'}: <b class="${L.net < 0 ? 'neg' : 'pos'}">${signed(L.net, money)}</b>${L.borrow > 0 ? `, and you must <b class="neg">borrow ${money(L.borrow)}</b>` : ''}.`);
@@ -5935,7 +5947,8 @@ const EMERG = (function () {
     const hh = kind === 'hh', money = hh ? $k : $M;
     const row = (l, v, cls = '', note = '') => `<tr class="${cls}"><th>${l}${note ? `<small>${note}</small>` : ''}</th><td>${v}</td></tr>`;
     const rows = (L.hit ? row(hh ? 'Flood damage to your home' : 'Flood damage and lost work', '−' + money(L.loss), 'neg') + (hh ? row('Flood insurance paid', L.ins ? '+' + money(L.ins) : money(0), L.ins ? 'pos' : '', L.ins ? '' : 'no flood insurance outside the floodplain') : '') : row(hh ? 'Your home' : 'Your company', 'not flooded'))
-      + (L.hit ? row('Government aid', L.aid ? '+' + money(L.aid) : money(0), L.aid ? 'pos' : '', L.moved ? 'a buyout: you move to higher ground' : '') : '')
+      + (L.hit ? row('Government aid', L.aid ? '+' + money(L.aid) : money(0), L.aid ? 'pos' : '', L.moved ? 'your uninsured damage plus $10k to move' : '') : '')
+      + (L.sale ? row('Home sold to the government', '+' + money(L.sale), 'pos', 'a buyout at its pre-flood value') + row('New home on higher ground', '−' + money(L.sale), 'neg', 'paid for with the buyout') : '')
       + row('Emergency tax', L.tax ? '−' + money(L.tax) : money(0), L.tax ? 'neg' : '', L.tax ? (hh ? 'every household pays it' : 'every company pays it') : 'no new tax')
       + row(hh ? 'Change to your savings' : 'Change to your cash', signed(L.net, money), 'tot ' + (L.net < 0 ? 'neg' : 'pos'))
       + (L.borrow > 0 ? row(hh ? 'Borrowed: a 10-year loan' : 'Borrowed', money(L.borrow), 'debt', hh ? 'your savings ran out; repaid from your income' : 'your cash ran out') : '');
@@ -6362,12 +6375,12 @@ window.FIN56 = function (K) {
     const aw = [lowHH && ['leaf', 'Lowest-carbon household', lowHH.name, `${lowHH.last.t.total.toFixed(1)} t a year · ${K.hhSummary(lowHH)}`],
       richB && ['factory', 'Most cash in the bank', richB.name, `${fmt$(richB.cash)} · ${K.bizSummary(richB)}`], cleanB && ['wind', 'Cleanest company per dollar', cleanB.name, `${Math.round(cleanB.last.kt.total)} kt on ${fmt$(cleanB.last.rev)} of sales`]].filter(Boolean);
     const pct = v => Math.round(v * 100) + '%';
-    return { html: head('2056 · THIRTY YEARS LATER', 'Where did the class land?', `Your class finished at <b>+${last.T.toFixed(2)} °C</b>, closest to the IPCC’s <b>${near.id}</b> path (${near.name.toLowerCase()}). CO₂ reached <b>${last.ppm.toFixed(0)} ppm</b>.`) +
+    return { html: head('2056 · THIRTY YEARS LATER', 'Where did the class land?', `Your class finished at <b>+${last.T.toFixed(2)} °C</b>, closest to the IPCC’s <b>${near.id}</b> reference scenario (${near.name.toLowerCase()}). CO₂ reached <b>${last.ppm.toFixed(0)} ppm</b>. These are the values after the last simulated year, ${last.year}.`) +
       `<div class="r-final"><div class="r-fchart" id="fnWorld"></div>
         <div class="r-fstats">${[['Class emissions', pct(last.index), 'of the as-built class'], ['Clean electricity', pct(last.cleanElec), 'of the grid'], ['Electric cars', pct(last.evShare), 'of household cars'],
           ['Companies closed', C.biz.filter(b => !b.open).length, `${last.jobsLost.toLocaleString()} jobs lost`], ['Low-income energy bills', (last.burdenBy[0] * 100).toFixed(1) + '%', `of income (was ${(first.burdenBy[0] * 100).toFixed(1)}%)`], ['Government debt', fmt$(Math.max(0, last.debt)), 'after 30 years']].map(([l, v, s]) => `<div><small>${l}</small><b>${v}</b><span>${s}</span></div>`).join('')}</div></div>
       <div class="r-awards">${aw.map(([g, t, n, s]) => `<div class="r-aw">${glyph(g, 22)}<small>${t}</small><b>${n}</b><span>${s}</span></div>`).join('')}</div>`,
-      mount() { const ssp = SIM.SSP.map(s => ({ name: s.id, pts: [2026, 2031, 2036, 2041, 2046, 2051, 2056].map(y => [y, SIM.at(s.T, y)]) })); chart($('#fnWorld'), { title: 'Warming since 1850–1900', unit: '°C', yMin: 1.2, yMax: 2.5, dec: 2, refs: ssp, series: [{ name: 'Your class', color: RED, pts: h.map(r => [r.year, r.T]) }] }); } };
+      mount() { const ssp = SIM.SSP.map(s => ({ name: s.id, pts: [2026, 2031, 2036, 2041, 2046, 2051, 2056].map(y => [y, SIM.at(s.T, y)]) })); chart($('#fnWorld'), { title: 'Warming since 1850–1900 (gray: IPCC reference scenarios)', unit: '°C', yMin: 1.2, yMax: 2.5, dec: 2, refs: ssp, series: [{ name: 'Your class', color: RED, pts: h.map(r => [r.year, r.T]) }] }); } };
   }
 
   // ── page 2: three valleys ──
@@ -6397,13 +6410,13 @@ window.FIN56 = function (K) {
     if (!L.laws.length) return { html: head('2056 · WHAT YOUR LAWS DID', 'No climate laws were ever in force', 'Every year of the game ran without a carbon price, a cap, a rebate or a standard. The three valleys on the previous page show what that cost.') };
     const me = L.me, maxT = Math.max(.02, ...L.laws.map(l => Math.abs(l.S.T - me.T)));
     const rows = L.laws.map((l, i) => {
-      const dT = l.S.T - me.T, dCum = (me.cum / l.S.cum - 1) * 100, dBill = me.bills - l.S.bills, dJobs = me.jobsLost - l.S.jobsLost, dDebt = me.debt - l.S.debt, dDeath = me.deaths - l.S.deaths;
+      const dT = l.S.T - me.T, dCum = (me.cum / l.S.cum - 1) * 100, dNo = (l.S.cum / me.cum - 1) * 100, dBill = me.bills - l.S.bills, dJobs = me.jobsLost - l.S.jobsLost, dDebt = me.debt - l.S.debt, dDeath = me.deaths - l.S.deaths;
       const w = Math.abs(dT) / maxT * 100;
       const chip = (v, txt, good) => `<span class="fn-chip ${Math.abs(v) < 1e-9 ? '' : good ? 'gd' : 'bd'}">${txt}</span>`;
       const title = l.id === 'tax' ? `Carbon tax ($${l.taxes.join(', $')} a tonne)` : LAWT[l.id];
       const why = `<p><b>${title}</b>, in force ${l.span}, ${HOW[l.id]}</p>
-        ${Math.abs(dDeath) >= .5 ? `<p>Over thirty years it ${dDeath < 0 ? 'prevented' : 'caused'} about <b>${Math.abs(Math.round(dDeath))} early deaths</b> from power-plant air pollution in the valley.</p>` : ''}
-        <p>Replaying the same game without it: the class would have emitted <b>${Math.abs(dCum).toFixed(1)}% ${dCum < 0 ? 'more' : 'less'}</b> CO₂ over the thirty years, and 2056 would have been <b>${Math.abs(dT).toFixed(3)} °C ${dT > 0 ? 'warmer' : 'cooler'}</b>.
+        ${Math.abs(dDeath) >= .5 ? `<p>Over thirty years it ${dDeath < 0 ? 'prevented' : 'caused'} about <b>${Math.abs(Math.round(dDeath))} early deaths</b> linked to the valley’s power plants (air pollution and accidents).</p>` : ''}
+        <p>Replaying the same game without it: the class would have emitted <b>${Math.abs(dNo).toFixed(1)}% ${dNo > 0 ? 'more' : 'less'}</b> CO₂ over the thirty years (put the other way, ${Math.abs(dCum).toFixed(1)}% ${dCum < 0 ? 'less' : 'more'} with the law), and 2056 would have been <b>${Math.abs(dT).toFixed(3)} °C ${dT > 0 ? 'warmer' : 'cooler'}</b>.
         A typical household’s bills were <b>${money(Math.abs(dBill))} a year ${dBill > 0 ? 'higher' : 'lower'}</b> with the law${l.id === 'tax' || l.id === 'cap' ? (C.pol.use === 'dividend' ? ' (before any carbon dividend, which went straight to savings)' : '') : ''}. ${Math.abs(dJobs) > 0 ? `${Math.abs(dJobs).toLocaleString()} ${dJobs > 0 ? 'more' : 'fewer'} jobs were lost to closures.` : 'It made no difference to closures.'} The government ended ${money(Math.abs(dDebt))}M ${dDebt > 0 ? 'deeper in debt' : 'better off'}.</p>
         <p class="fn-note">Other students’ locked-in choices stay as they were; the stand-ins react to the prices. Small differences can come from chance: a law that changes a company’s cash can change when it closes.</p>`;
       return `<div class="fn-law" data-fl="${i}"><div class="fn-lname">${title}<small>in force ${l.span}</small></div>
@@ -6433,7 +6446,7 @@ window.FIN56 = function (K) {
         ${link(2, 'co2', 'The air', `${Math.round(z.ppm)} ppm`, `<p>CO₂ in the air, up from ${Math.round(a.ppm)}. About half of each year’s CO₂ stays up there, so the air keeps filling while emissions are anything above zero.</p>`)}${arrow(2)}
         ${link(3, 'therm', 'Warming', `+${z.T.toFixed(2)} °C`, `<p>Warming follows the total ever emitted: it only stops rising when emissions get close to zero. It was +${a.T.toFixed(2)} °C in 2026.</p>`)}${arrow(3)}
         ${link(4, 'warn', 'What it brought', `${Object.values(ev).reduce((s, v) => s + v, 0)} disasters`, `<p>${Object.keys(ev).map(k => `${ev[k]} ${EVN[k] || k}`).join(' · ') || 'none'}${C.emerg && !C.emerg.pending ? ' · one national emergency' : ''}</p>`)}${arrow(4)}
-        ${link(5, 'shield', 'Who felt it', `${Math.round(h.reduce((s2, r) => s2 + (r.deaths || 0), 0))} deaths`, `<p>early deaths from the power plants’ air pollution over 30 years · ${(z.burdenBy[0] * 100).toFixed(1)}% of income went to energy for the lowest-income homes (it was ${(a.burdenBy[0] * 100).toFixed(1)}%) · ${z.jobsLost.toLocaleString()} jobs lost to closures</p>`)}
+        ${link(5, 'shield', 'Who felt it', `${Math.round(h.reduce((s2, r) => s2 + (r.deaths || 0), 0))} deaths`, `<p>early deaths linked to the power plants (pollution and accidents) over 30 years · ${(z.burdenBy[0] * 100).toFixed(1)}% of income went to energy for the lowest-income homes (it was ${(a.burdenBy[0] * 100).toFixed(1)}%) · ${z.jobsLost.toLocaleString()} jobs lost to closures</p>`)}
       </div>` };
   }
 
@@ -6483,7 +6496,7 @@ window.FIN56 = function (K) {
         <div><small>Profit over 30 years</small><b>${fmt$(sum(a.trk, 2))}</b><span>${fmt$(sum(bt, 2))} with no laws</span></div>
         <div><small>Carbon costs paid</small><b>${fmt$(sum(a.trk, 3))}</b><span>carbon tax and permits</span></div>
         <div><small>Your emissions in 2056</small><b>${a.open && a.last ? Math.round(a.last.kt.total) + ' kt' : 'closed'}</b><span>${bt.length ? Math.round(bt[bt.length - 1][1]) + ' kt with no laws' : ''}</span></div>
-        <div><small>Hidden costs you caused</small><b>${fmt$(sum(a.trk, 6))}</b><span>climate damage over 30 years${a.sec === 'power' ? ` · ${sum(a.trk, 5).toFixed(0)} early deaths from your plant’s air pollution` : ''}</span></div></div></div>`,
+        <div><small>Hidden costs you caused</small><b>${fmt$(sum(a.trk, 6))}</b><span>climate damage over 30 years${a.sec === 'power' ? ` · ${sum(a.trk, 5).toFixed(0)} early deaths linked to your plant (pollution and accidents)` : ''}</span></div></div></div>`,
       mount() { chart($('#fnY1'), { title: 'Your emissions', unit: 'kt', yMin: 0, yMax: Math.max(1, ...a.trk.map(r => r[1]), ...bt.map(r => r[1])) * 1.12, dec: 0, series: [{ name: 'You', color: RED, pts: a.trk.map(r => [r[0], r[1]]) }, { name: 'No laws', color: GREY, pts: bt.map(r => [r[0], r[1]]) }] });
         const cs = [...a.trk.map(r => r[4]), ...bt.map(r => r[4])]; chart($('#fnY2'), { title: 'Your cash', unit: '$M', yMin: Math.min(0, ...cs), yMax: Math.max(...cs) * 1.12, dec: 0, zero: true, series: [{ name: 'You', color: RED, pts: a.trk.map(r => [r[0], r[4]]) }, { name: 'No laws', color: GREY, pts: bt.map(r => [r[0], r[4]]) }] }); } };
   }
@@ -7188,7 +7201,7 @@ window.FIN56 = function (K) {
       const co2 = hh ? chip(f.dT, `${f.dT <= 0 ? '−' : '+'}${Math.abs(f.dT).toFixed(2)} t CO₂ a year`, f.dT <= 0, .005) : chip(f.dKt, `${f.dKt <= 0 ? '−' : '+'}${Math.abs(f.dKt).toFixed(1)} kt CO₂ a year`, f.dKt <= 0, .05);
       const dmg = hh ? chip(f.dScc, `climate damage ${$s(f.dScc)} a year`, f.dScc <= 0) : chip(f.dScc, `climate damage ${f.dScc >= 0 ? '+' : '−'}$${Math.abs(f.dScc).toFixed(1)}M a year`, f.dScc <= 0, .05);
       const hl = !f.dDeaths || Math.abs(f.dDeaths) < .005 ? '' : hh ? chip(f.dDeaths, `${f.dDeaths > 0 ? '+' : '−'}${Math.abs(f.dDeaths).toFixed(2)} early deaths a year across 12,500 homes like yours (power-plant pollution)`, f.dDeaths <= 0)
-        : chip(f.dDeaths, `${f.dDeaths > 0 ? '+' : '−'}${Math.abs(f.dDeaths).toFixed(1)} early deaths a year from air pollution`, f.dDeaths <= 0);
+        : chip(f.dDeaths, `${f.dDeaths > 0 ? '+' : '−'}${Math.abs(f.dDeaths).toFixed(1)} early deaths a year (pollution and accidents)`, f.dDeaths <= 0);
       return `<button class="dc-opt${on ? ' on' : ''}${dis ? ' off' : ''}" data-dj="${j}"${dis ? ' disabled' : ''}><b>${f.o[1]}</b><span class="dc-does">${f.o[2]}</span><em>${dis ? f.why : f.cost > 0 ? `Costs ${hh ? '$' + Math.round(f.cost).toLocaleString() : '$' + Math.round(f.cost) + 'M'} now` : 'No upfront cost'}</em>
         <span class="dc-chips">${money}${co2}${dmg}${hl}</span></button>`;
     };
