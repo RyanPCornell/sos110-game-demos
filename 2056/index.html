@@ -2511,16 +2511,20 @@ const SIM = (function () {
     store: { all: 'Cold storage to cut food loss', d: () => 'Sell about 4% more of what you grow. $4M now, $1M a year.', c: () => 4 },
   };
   const hh = (...ks) => ks.map(k => ['h', k]), bz = (...ks) => ks.map(k => ['b', k]);
+  // Dec 3 2026 (Ryan): fewer between-round problems. Two remain (year 8 fuel prices, year 17 heat wave); the air-quality
+  // alert (year 3) and food prices (year 23) are parked in DECIDE_OFF (unused) and can be moved back.
   const DECIDE = [
-    { id: 'air', n: 3, kicker: 'Air-quality alert', title: 'A week of unhealthy air',
-      real: 'Ozone forms when tailpipe and smokestack gases cook in strong sun and heat (U.S. EPA). Electricity from coal causes about 24.6 deaths per terawatt-hour from air pollution and accidents, gas about 2.8, wind about 0.035 and solar about 0.019 (Our World in Data, from Markandya & Wilkinson 2007 and Sovacool et al. 2016).',
-      opts: a => a.kind === 'hh' ? hh('ebike', 'purifier') : bz('maint', 'trees') },
     { id: 'gas', n: 8, kicker: 'Energy prices', title: 'Fuel prices spike',
       real: 'In June 2022 the U.S. average price of regular gasoline passed $5 a gallon for the first time (U.S. Energy Information Administration).',
       opts: a => a.kind === 'hh' ? hh('smart', 'csolar') : bz('eff') },
     { id: 'heat', n: 17, kicker: 'Breaking news', title: 'The longest heat wave on record',
       real: 'In July 2023, Phoenix hit 110°F or hotter 31 days in a row, a record (National Weather Service). Maricopa County counted 645 heat deaths that year.',
       opts: a => a.kind === 'hh' ? hh('roof', 'trees') : bz('heat') },
+  ];
+  const DECIDE_OFF = [
+    { id: 'air', n: 3, kicker: 'Air-quality alert', title: 'A week of unhealthy air',
+      real: 'Ozone forms when tailpipe and smokestack gases cook in strong sun and heat (U.S. EPA). Electricity from coal causes about 24.6 deaths per terawatt-hour from air pollution and accidents, gas about 2.8, wind about 0.035 and solar about 0.019 (Our World in Data, from Markandya & Wilkinson 2007 and Sovacool et al. 2016).',
+      opts: a => a.kind === 'hh' ? hh('ebike', 'purifier') : bz('maint', 'trees') },
     { id: 'food', n: 23, kicker: 'Groceries', title: 'Food prices jump',
       real: 'In 2022, U.S. food-at-home prices rose 11.4%, the fastest in decades (USDA Economic Research Service). USDA estimates that 30 to 40 percent of the U.S. food supply is wasted.',
       opts: a => a.kind === 'hh' ? hh('waste', 'garden') : a.sec === 'farm' ? bz(MEAT_PRODS[a.prod] ? 'feed' : 'store', 'trees') : bz('trees', 'eff') },
@@ -6687,7 +6691,8 @@ window.FIN56 = function (K) {
   const visible = () => slide.classList.contains('active') || !slide.classList.contains('slide');
 
   // round lengths (seconds) and the years' pace
-  const SECS = { react: 60, elect: 60, revote: 60, mid: 60, emerg: 60, decide: 30 };   // Nov 25 2026 (Ryan): every round after the build is one minute; decisions between rounds 30 s
+  const SECS = { react0: 30, react: 60, elect: 60, revote: 60, mid: 60, emerg: 60, decide: 30 };   // Dec 3 2026 (Ryan): the reaction round right after the FIRST laws is 30 s
+    // Nov 25 2026 (Ryan): every round after the build is one minute; decisions between rounds 30 s
   let backend = null, HOST = false, state = {}, unsub = null, subMode = '';
   // only one projector copy runs the clock: whoever opened the lobby (or took over). Others can still press buttons.
   const HOSTID = (() => { try { let v = sessionStorage.getItem('c56-host'); if (!v) { v = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('c56-host', v); } return v; } catch (e) { return Math.random().toString(36).slice(2, 10); } })();
@@ -6823,7 +6828,7 @@ window.FIN56 = function (K) {
   }
   // the overlay buttons on the projector
   const go = {
-    laws: () => setPhase('react', SECS.react, {}),
+    laws: () => setPhase('react', win() ? SECS.react : SECS.react0, {}),
     reacted: () => setPhase('run', pace(), { yr: 10 * win() }),
     elected: () => setPhase('revote', SECS.revote, {}),       // Nov 30 2026: the government always meets after an election
     midlaws: () => { const m = cMemo.C && cMemo.C.logs['mid' + (win() + 1)]; setPhase(m && m.market ? 'midtrade' : 'midreact', null, {}); },
